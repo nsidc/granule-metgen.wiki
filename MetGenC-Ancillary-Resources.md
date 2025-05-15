@@ -43,7 +43,7 @@ The cnm and ummg directories will be populated by MetGenC when the metgenc proce
 
 
 ## Example directory structure with populated input/output data directories
-The directories I’ve created as explained above, indicated by ** and using tree to show their contents once populated:
+The directories I explained above are shown below with ** following their names to highlight them:
 ```
 drwxr-xr-x  27 afitzger  staff    864 Jan  9 16:58 bin
 drwxr-xr-x   5 afitzger  staff    160 Jan 21 16:01 data**
@@ -54,18 +54,17 @@ drwxr-xr-x   3 afitzger  staff     96 Dec 24 08:32 lib
 drwxr-xr-x   5 afitzger  staff    160 Dec 24 08:43 output**
 -rw-r--r--   1 afitzger  staff    294 Dec 24 08:32 pyvenv.cfg
 The metgenc.log file will be created automatically as soon as any MetGenC command is run.
-$ tree data (with files I've copied from the SAMPLE_DATA/DUCk_project directory)
+
+$ tree data init output
 data
 └── 0081DUCk
    ├── NSIDC0081_SEAICE_PS_N25km_20211101_v2.0_DUCk.nc
    ├── NSIDC0081_SEAICE_PS_S25km_20211103_v2.0_DUCk.nc
    └── NSIDC0081_SEAICE_PS_S25km_20211105_v2.0_DUCk.nc
-$ tree init (empty until either "metgenc init" is run OR the granule-metgen/fixtures/test.ini from GitHub, or a different .ini, is copied/pasted here)
-init
-└── test.ini 
-$ tree output 
-output (ummg will be populated by MetGenC after "metgenc process" is run, with or without the dry run option, and cnm will be created when write_cnm_file = True)
- ├──cnm**
- └──ummg**
+└──init (empty until either "metgenc init" is run to generate a configuration file OR the granule-metgen/fixtures/test.ini from GitHub, or a different .ini, is copied/pasted here)
+   └── test.ini 
+└──output (ummg will be populated by MetGenC after "metgenc process" is run, with or without the dry run option, and cnm will be created when write_cnm_file = True)
+   ├── cnm**
+   └── ummg**
 
 ```
