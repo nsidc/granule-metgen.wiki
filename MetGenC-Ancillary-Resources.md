@@ -1,12 +1,12 @@
-This document contains a variety of references such as links to GitHub, Pypi, Kion/AWS, and Cumulus worlds; how to create the long-term access keys (LTAKs)required for MetGenC to communicate to AWS, and tips for troubleshooting ingest errors.
+This document contains a variety of references such as links important webpages and reference documents; AWS long-term access key (LTAKs)setup,  for to communicate to AWS, and tips for troubleshooting MetGenC ingest errors.
 
 # Table of contents
-- [1. Links to related webpages and documentation](#-links-to-related-webpages-and-documentation)
-- [2. Fleshing out MetGenC directory structure and AWS credentials](#-fleshing-out-metgenc-directory-structure-and-aws-credentials)
-  * [2.1 Create directories for MetGenC input and output files](#-create-directories-for-metgenc-input-and-output-files)
-    * [2.1.1 Example directory structure](#-example-directory-structure)
-  * [2.2 Generate AWS long-term access key (LTAK)](#-generate-aws-long-term-access-key)
-- [3. Example configuration file](#-example-configuration-file)
+- [1. Links to related webpages and documentation](#1-links-to-related-webpages-and-documentation)
+- [2. Fleshing out MetGenC directory structure and AWS credentials](#2-fleshing-out-metgenc-directory-structure-and-aws-credentials)
+  * [2.1 Create directories for MetGenC input and output files](#21-create-directories-for-metgenc-input-and-output-files)
+    * [2.1.1 Example directory structure](#211-example-directory-structure)
+  * [2.2 Generate AWS long-term access key (LTAK)](#22-generate-aws-long-term-access-key)
+- [3. Example configuration file](#3-example-configuration-file)
 
 # 1. Links to related webpages and documentation
 Pypi: https://pypi.org/project/nsidc-metgenc/  
