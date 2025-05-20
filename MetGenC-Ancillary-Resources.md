@@ -73,7 +73,7 @@ data
    └── NSIDC0081_SEAICE_PS_S25km_20211105_v2.0_DUCk.nc
 └──init (empty until either "metgenc init" is run to generate a configuration file OR the granule-metgen/fixtures/test.ini from GitHub, or a different .ini, is copied/pasted here)
    └── test.ini 
-└──output (ummg will be populated by MetGenC after "metgenc process" is run, with or without the dry run option, and cnm will be created when write_cnm_file = True)
+└──output (ummg will be populated by MetGenC after "metgenc process" is run, with or without the dry run option, and cnm will be created and/or populated when your data set's config file contains `write_cnm_file = True`)
    ├── cnm**
    └── ummg**
 
@@ -86,28 +86,26 @@ You’ll likely need to create an LTAK even if you already have one generated fo
 
 *Hint*: If you use KeePass/or another password manager, you can add your CUAT LTAK to it and set an expiration date. LTAKs expire every 60 days, so the expiration date acts as a handy reminder you need to create a new LTAK.
 
-To create an LTAK key:
-Make sure you’re on the NSIDC VPN
+### 2.2.1 To create an LTAK:
+1. Make sure you’re on the NSIDC VPN
 
-Sign onto [Kion](https://nsidc.atlassian.net/wiki/spaces/TECHS/pages/840433695/MetGenC+Ancillary+Resources#kion) and go to the nsidc-app-cumulus-uat-7314 Project page.
+2. Sign onto [Kion](https://nsidc.atlassian.net/wiki/spaces/TECHS/pages/840433695/MetGenC+Ancillary+Resources#kion) and go to the nsidc-app-cumulus-uat-7314 Project page. *Hint*: If nsidc-app-cumulus-uat-7314 isn’t in your Favorites, you can use the search bar to quickly find this Project link. Once there, click the star icon once in the Project to save it to your Favorites for quick access in the future.
 
-If nsidc-app-cumulus-uat-7314 isn’t in your Favorites, you can use the search bar to quickly find this Project link. Once there, click the star icon once in the Project to save it to your Favorites for quick access in the future.
+3. Click the Cloud Management tab.
 
-Click the Cloud Management tab.
+4. Click the AWS Long-Term Access Keys sub-tab.
 
-Click the AWS Long-Term Access Keys sub-tab.
+Here, regardless of whether you see `No Long-Term Access Keys` reported or if you see the Key ID associated to your account, you’ll still need to create a new key since that’s the only time you’re able to copy the Secret Access Key content to paste it into your credentials file.
 
-Here, regardless of whether you see No Long-Term Access Keys reported or if you see the Key ID associated to your account, you’ll still need to create a new key since that’s the only time you’re able to copy the Secret Access Key content to paste it into your credentials file.
+5. On the right of the AWS Long-Term Access Keys pane, click the stacked dots (⋮) and click `Create AWS long-term access keys` 
 
-On the right of the AWS Long-Term Access Keys pane, click the stacked dots (⋮) and click “Create AWS long-term access keys” 
+6. Click the account listed under the first dropdown `nsidc-app-cumulus-uat-7314 (941673577314)`, and under the second dropdown, choose `NGAPShApplicationDeveloper`, then complete the process by clicking the `Generate API Key` button.
 
-Click the account listed under the first dropdown nsidc-app-cumulus-uat-7314 (941673577314), and under the second dropdown, choose NGAPShApplicationDeveloper, then complete the process by clicking the Generate API Key button.
+7. The `Success!` popup provides you your only opportunity to copy the Secret Access Key. Hover over the secret key, choose to copy it and paste it into your credentials file as the value of the aws_secret_access_key, then copy/paste the API Key ID as the value of the aws_access_key_id
 
-The “Success!” popup provides you your only opportunity to copy the Secret Access Key. Hover over the secret key, choose to copy it and paste it into your credentials file as the value of the aws_secret_access_key, then copy/paste the API Key ID as the value of the aws_access_key_id
+**NOTE**: once the “Success!” popup is closed, so is your window of opportunity to copy the Secret Access Key! If anything went sideways when copying it, or your didn’t copy it, you’ll have to create another LTAK to give yourself another chance to copy it.
 
-NOTE: once the “Success!” popup is closed, so is your window of opportunity to copy the Secret Access Key! If anything went sideways when copying it, or your didn’t copy it, you’ll have to create another LTAK to give yourself another chance to copy it.
-
-Reminder from the GitHub or PyPi documentation, your AWS credentials and config files live in a hidden directory (.aws) at the root of your VM:
+Reminder: as noted in the GitHub and pypi documentation, your AWS credentials and config files live in a hidden directory (.aws) at the root of your VM:
 
 ``` 
 ls -l ~/.aws
@@ -116,7 +114,7 @@ total 16
 -rw-------  1 afitzger  staff  363 Jan 27 12:03 credentials
 ```
 
-Example credentials file content
+### Example credentials file content
 The pypi documentation suggests [default] as the profile name, however I prefer something a little more meaningful to me since in the future, we’ll be running MetGenC in both CUAT and CPROD environments. Thus, the following shows that I’ve chosen the name `[cumulus-uat]`. 
 
 ```
@@ -125,7 +123,7 @@ aws_access_key_id = <paste API Key ID>
 aws_secret_access_key = <paste secret key here>
 ```
 
-When relevant, you can also add in details to this file for [cumulus-prod].
+When ingesting to CPROD becomes relevant, you can also edit to add those in details for this file for [cumulus-prod].
 
 Save your credentials file and set up your config file.
 
@@ -141,29 +139,5 @@ output = json
 Again, [profile cumulus-prod] details can be added to this file when relevant.
 
 With these files created and populated, you’re ready to head back to the [pypi](https://pypi.org/project/nsidc-metgenc/) page and pick back up with the MetGenC tips and usage instructions. 
-
-# 3. Example configuration file content
-In the configuration file, whether copied from GitHub or elsewhere and edited manually or via the metgenc init command, the elements marked below by *** are required to be accurately populated by the operator:
-```
-[Source]
-data_dir = ./data/0081DUCk*** (this must reflect the name of this directory in your venv or metgenc won't run successfully)
-
-[Collection]
-auth_id = NSIDC-0081DUCk***   (this will be validated and must match the CUAT collection value or ingest will fail)
-version = 2***                (this will be validated and must match the CUAT collection version or ingest will fail)
-provider = NSIDC DPT          (this is NOT a validated term. It's only meant to id the source of the data set being ingested, e.g., external data producer's name, or simply made redundant with the collection's AuthID)
-
-[Destination]
-local_output_dir = output***  (this must reflect the name of this directory in your venv or metgenc won't run successfully)
-ummg_dir = ummg***            (this must reflect the name of this directory in your venv or metgenc won't run successfully)
-kinesis_stream_name = nsidc-cumulus-${environment}-external_notification (DO NOT change)
-staging_bucket_name = nsidc-cumulus-${environment}-ingest-staging  (DO NOT change)
-write_cnm_file = True         (entirely the operator's choice, change at will)
-overwrite_ummg = True         (entirely the operator's choice, change at will)
-
-[Settings]
-checksum_type = SHA256  (DO NOT change)
-```
-It’s recommended that when initially testing a data set end-to-end or with the dry run option, to set `write_cnm_file = True` to facilitate validating that they contain everything you expect them to, and correctly so since if set to `write_cnm_file = False`, they won’t be written locally to your /output/cnm directory. Once a few files has been tested and proven to ingest successfully into CUAT, then editing the config file to set 'write_cnm_file = False' is beneficial since this will keeps cnm files from piling up during data ingest.
 
 
