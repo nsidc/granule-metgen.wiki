@@ -1,7 +1,7 @@
 This document contains a variety of references such as links important webpages and reference documents; AWS long-term access key (LTAKs)setup,  for to communicate to AWS, and tips for troubleshooting MetGenC ingest errors.
 
 # Table of contents
-- [1. Links to related webpages and documentation](#1-links-to-related-webpages-and-documentation)
+- [1. Links to important webpages and documentation](#1-links-to-important-webpages-and-documentation)
 - [2. Fleshing out MetGenC directory structure and AWS credentials](#2-fleshing-out-metgenc-directory-structure-and-aws-credentials)
   * [2.1 Create directories for MetGenC input and output files](#21-create-directories-for-metgenc-input-and-output-files)
     * [2.1.1 Example directory structure](#211-example-directory-structure)
@@ -10,7 +10,7 @@ This document contains a variety of references such as links important webpages 
 - [3. Raising MetGenC questions or issues](#3-raising-metgenc-questions-or-issues)
 - [4. Kion](#4-kion)
 
-# 1. Links to related webpages and documentation
+# 1. Links to important webpages and documentation
 Pypi: https://pypi.org/project/nsidc-metgenc/  
 
 GitHub (main): https://github.com/nsidc/granule-metgen 
