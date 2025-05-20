@@ -1,6 +1,10 @@
 This document contains a variety of references such as links to GitHub, Pypi, Kion/AWS, and Cumulus worlds; how to create the long-term access keys (LTAKs)required for MetGenC to communicate to AWS, and tips for troubleshooting ingest errors.
 
-# Links to Pypi, GitHub, Kion (AWS), and Cumulus Dashboard
+# Table of contents
+- [1. Links to Pypi, GitHub, Kion (AWS), and Cumulus Dashboard](#-links)
+- [
+
+# 1. Links to Pypi, GitHub, Kion (AWS), and Cumulus Dashboard
 Pypi: https://pypi.org/project/nsidc-metgenc/  
 
 GitHub (main): https://github.com/nsidc/granule-metgen 
@@ -15,10 +19,10 @@ Kion (gateway to the assorted AWS dashboards): https://cloud.earthdata.nasa.gov/
 
 Cumulus Dashboard: https://dashboard.nsidc.uat.earthdata.nasa.gov/
 
-For MetGenC installation instructions, and to read and view examples for running MetGenC, the Pypi page is intended to be a one-stop-shop for this. However, there are two metgenc-related tasks not really within the purview of the Pypi documentation (= comparable to the GitHub README.md content) which are covered in this document, along with fledgling troubleshooting tips. Read on!
+# 2. Fleshing out MetGenC directory structure in a new virtual environment 
+There are two MetGenC-related tasks not within the purview of the Pypi documentation (a.k.a., granule-metgen's GitHub README.md):
 
-# Fleshing out MetGenC directory structure in your virtual environment:
-## 1. Make directories in which to store input/output files for MetGenC
+## 2.1 Create directories in which to store input/output files for MetGenC:
 
 The default directory structure you'll see in your venv following installation of MetGenC
 ```
@@ -42,8 +46,8 @@ You’ll need a few more directories in order to locally store sample files for 
 The cnm and ummg directories are populated by MetGenC when the `metgenc process` command is run.
 
 
-## Example directory structure with populated input/output data directories
-The directories I explained above are shown below with ** following their names to highlight them:
+### 2.1.1 Example directory structure with populated input/output data directories
+The directories I explained above are shown below with ** following their names to highlight that they're the ones needing to be manually added:
 ```
 drwxr-xr-x  27 afitzger  staff    864 Jan  9 16:58 bin
 drwxr-xr-x   5 afitzger  staff    160 Jan 21 16:01 data**
@@ -53,7 +57,7 @@ drwxr-xr-x   3 afitzger  staff     96 Dec 24 08:32 lib
 -rw-r--r--   1 afitzger  staff  12577 Dec 24 08:50 metgenc.log
 drwxr-xr-x   5 afitzger  staff    160 Dec 24 08:43 output**
 -rw-r--r--   1 afitzger  staff    294 Dec 24 08:32 pyvenv.cfg
-The metgenc.log file will be created automatically as soon as any MetGenC command is run.
+The metgenc.log file will be created/added to anytime MetGenC is run.
 
 $ tree data init output
 data
@@ -68,7 +72,7 @@ data
    └── ummg**
 
 ```
-## Example configuration file content for NSIDC-0081DUCk testing
+### 2.1.2 Example configuration file content from NSIDC-0081DUCk testing
 In the configuration file, whether copied from GitHub or elewhere and edited manually or via the metgenc init command, the elements marked below by *** are required to be accurately populated by the operator:
 ```
 [Source]
@@ -92,3 +96,9 @@ checksum_type = SHA256  (DO NOT change)
 ```
 It’s recommended that when initially testing a data set end-to-end or with the dry run option, to set `write_cnm_file = True` to facilitate validating that they contain everything you expect them to, and correctly so since if set to `write_cnm_file = False`, they won’t be written locally to your /output/cnm directory. Once a few files has been tested and proven to ingest successfully into CUAT, then editing the config file to set 'write_cnm_file = False' is beneficial since this will keeps cnm files from piling up during data ingest.
 
+## 2.2 Generate AWS Long-Term Access Keys (LTAK)
+Before running metgenc “end-to-end”—which is how one deposits data, metadata, and transmits cnm-s messages to AWS and ultimately kicks off ingest to Cumulus UAT (CUAT) via the process command—you will need to make sure you’ve set up and sourced an AWS LTAK in your active virtual environment. At the moment, CUAT is the only relevant environment you need to set up.
+
+You’ll need to create an LTAK even if you already have one generated for CUAT since you’ll have to copy the Secret Access Key and paste it into your .aws/credentials file*, and your only chance to copy it is at the time it’s created in Kion. 
+
+*Hint*: If you use KeePass/or another password manager, you can add your CUAT LTAK to it and set an expiration date. LTAKs expire every 60 days, so the expiration date acts as a handy reminder you need to create a new LTAK.
