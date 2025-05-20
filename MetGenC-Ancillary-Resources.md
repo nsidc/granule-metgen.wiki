@@ -6,7 +6,9 @@ This document contains a variety of references such as links important webpages 
   * [2.1 Create directories for MetGenC input and output files](#21-create-directories-for-metgenc-input-and-output-files)
     * [2.1.1 Example directory structure](#211-example-directory-structure)
   * [2.2 Generate AWS long-term access key (LTAK)](#22-generate-aws-long-term-access-key)
-- [3. Example configuration file](#3-example-configuration-file)
+    * [2.2.1 To create an LTAK](#221-create-an-ltak)
+- [3. Raising MetGenC questions or issues](#3-raising-metgenc-questions-or-issues)
+- [4. Kion](#4-kion)
 
 # 1. Links to related webpages and documentation
 Pypi: https://pypi.org/project/nsidc-metgenc/  
@@ -86,10 +88,10 @@ You’ll likely need to create an LTAK even if you already have one generated fo
 
 *Hint*: If you use KeePass/or another password manager, you can add your CUAT LTAK to it and set an expiration date. LTAKs expire every 60 days, so the expiration date acts as a handy reminder you need to create a new LTAK.
 
-### 2.2.1 To create an LTAK:
+### 2.2.1 To create an LTAK
 1. Make sure you’re on the NSIDC VPN
 
-2. Sign onto [Kion](https://nsidc.atlassian.net/wiki/spaces/TECHS/pages/840433695/MetGenC+Ancillary+Resources#kion) and go to the nsidc-app-cumulus-uat-7314 Project page. *Hint*: If nsidc-app-cumulus-uat-7314 isn’t in your Favorites, you can use the search bar to quickly find this Project link. Once there, click the star icon once in the Project to save it to your Favorites for quick access in the future.
+2. Sign onto [Kion](https://cloud.earthdata.nasa.gov/) and go to the nsidc-app-cumulus-uat-7314 Project page. *Hint*: If nsidc-app-cumulus-uat-7314 isn’t in your Favorites, you can use the search bar to quickly find this Project link. Once there, click the star icon once in the Project to save it to your Favorites for quick access in the future.
 
 3. Click the Cloud Management tab.
 
@@ -105,39 +107,26 @@ Here, regardless of whether you see `No Long-Term Access Keys` reported or if yo
 
 **NOTE**: once the “Success!” popup is closed, so is your window of opportunity to copy the Secret Access Key! If anything went sideways when copying it, or your didn’t copy it, you’ll have to create another LTAK to give yourself another chance to copy it.
 
-Reminder: as noted in the GitHub and pypi documentation, your AWS credentials and config files live in a hidden directory (.aws) at the root of your VM:
+With these files now populated with your public and secret key values, head back [here](https://github.com/nsidc/granule-metgen/blob/main/README.md#before-running-metgenc-tips-and-assumptions) to carry on. 
 
-``` 
-ls -l ~/.aws
-total 16
--rw-------  1 afitzger  staff  166 Oct 10 16:54 config
--rw-------  1 afitzger  staff  363 Jan 27 12:03 credentials
-```
+# 3. Raising MetGenC questions or issues
+If you encounter problems or have questions about anything related to MetGenC, please file an issue in the [GitHub](https://github.com/nsidc/granule-metgen/issues) repository.
+![OPS Testing MetGenC (1)](https://github.com/user-attachments/assets/286a7f83-f128-47f2-ad14-82580b79be56)
 
-### Example credentials file content
-The pypi documentation suggests [default] as the profile name, however I prefer something a little more meaningful to me since in the future, we’ll be running MetGenC in both CUAT and CPROD environments. Thus, the following shows that I’ve chosen the name `[cumulus-uat]`. 
+# 4. Kion
+Kion is your gateway to the AWS Console. To access the AWS dashboards, login to Kion. Navigate to `nsidc-app-cumulus-uat-7314 -> Cloud Access Roles` in the dropdown and choose NGAPShApplicationDeveloper, then , Web Access. This should take you to the AWS Dashboard. First thing: make sure to set it to us Oregon us-west-2, a.k.a. United States (Oregon). From here, you can launch the following:
 
-```
-[cumulus-uat]
-aws_access_key_id = <paste API Key ID>
-aws_secret_access_key = <paste secret key here>
-```
+* S3 - useful in that if data are shown here by UUID only (not time…for some unhelpful reason), you’ve just verifed that the data made it to the staging bucket ->Buckets->nsidc-cumulus-uat-ingest-staging->external->NSIDC-0081DUCk
 
-When ingesting to CPROD becomes relevant, you can also edit to add those in details for this file for [cumulus-prod].
+* Kinesis - useful for checking that metgenc handed off data to AWS. Go to Data streams->nsidc-cumulus-uat-external_notification/Monitoring. The Incoming Data and PutRecord graphs, when you place your cursor within the actual graphs, should reflect signs of activity happening with your granules. 
+    * If the graphs indicate that your files made it here, but you don’t see them in the Cumulus Dashboard, this likely indicates something is amiss with the collection configuration or rule.
+    * Check the config and rule content against a collection known to be ingesting correctly. The ARN values (arn & logEventArn) using the same kinesis streams should be identical. If they aren’t that’s your problem. If they are identical, check for other problems (easiest to copy content and run a diff between that and a known-ingesting collection’s. 
 
-Save your credentials file and set up your config file.
+* Step Functions - useful for looking at CUAT ingest failure details (easier to read here than from within the cumulus dashboard) as to what may be wrong with a collection’s rule or config details if ingest appears to barf. Open the Step Functions dashboard and navigate to: 
+    * Step Functions/State machines/State machine: [nsidc-cumulus-uat-Ingest_UMMG](https://us-west-2.console.aws.amazon.com/states/home?region=us-west-2#/statemachines/view/arn:aws:states:us-west-2:941673577314:stateMachine:nsidc-cumulus-uat-Ingest_UMMG)
+    * Look at the Executions list—if the granules you’ve tested ingesting are listed, click on one.
+    * In the page that opens, click on the down triangle next to Cause to see if anything informative is noted, and also look at the execution in Graph View to see what step failed.
 
-Example config file content
-This echos the same profile name, although in the config file the profile name actually includes the word “profile” followed by a space and then the exact name you used in your credentials file:
 
-```
-[profile cumulus-uat]
-region = us-west-2
-output = json
-```
-
-Again, [profile cumulus-prod] details can be added to this file when relevant.
-
-With these files created and populated, you’re ready to head back to the [pypi](https://pypi.org/project/nsidc-metgenc/) page and pick back up with the MetGenC tips and usage instructions. 
 
 
