@@ -1,12 +1,12 @@
 This document contains a variety of references such as links to GitHub, Pypi, Kion/AWS, and Cumulus worlds; how to create the long-term access keys (LTAKs)required for MetGenC to communicate to AWS, and tips for troubleshooting ingest errors.
 
 # Table of contents
-- [1. Links to related webpages and documentation](#-Links-to-related-webpages-and-documentation)
-- [2. Fleshing out MetGenC directory structure and AWS credentials](#-Fleshing-out-MetGenC-directory-structure-and-AWS-credentials)
-  * [2.1 Create directories for MetGenC input and output files](#-Create-directories-for-MetGenC-input-and-output-files)
-    * [2.1.1 Example directory structure](#-Example-directory-structure)
-  * [2.2 Generate AWS Long-Term Access Key (LTAK)](#-Generate-AWS-Long-Term-Access-Key-(LTAK))
-- [3. Example configuration file](#-Example-configuration-file)
+- [1. Links to related webpages and documentation](#-links-to-related-webpages-and-documentation)
+- [2. Fleshing out MetGenC directory structure and AWS credentials](#-fleshing-out-metgenc-directory-structure-and-aws-credentials)
+  * [2.1 Create directories for MetGenC input and output files](#-create-directories-for-metgenc-input-and-output-files)
+    * [2.1.1 Example directory structure](#-example-directory-structure)
+  * [2.2 Generate AWS long-term access key (LTAK)](#-generate-aws-long-term-access-key)
+- [3. Example configuration file](#-example-configuration-file)
 
 # 1. Links to related webpages and documentation
 Pypi: https://pypi.org/project/nsidc-metgenc/  
@@ -79,8 +79,8 @@ data
 
 ```
 
-## 2.2 Generate AWS Long-Term Access Key (LTAK)
-Before running metgenc “end-to-end”—which is how one deposits data, metadata, and transmits cnm-s messages to AWS and ultimately kicks off ingest to Cumulus UAT (CUAT) via the process command—you will need to make sure you’ve set up and sourced an AWS LTAK in your active virtual environment. At the moment, CUAT is the only relevant environment you need to set up.
+## 2.2 Generate AWS long-term access key
+Running the `metgenc process` command transmits cnm-s messages to AWS to kick off ingest of data and metadata to Cumulus UAT (CUAT), i.e. end-to-end ingest. Before doing this, you'll need to make sure you’ve set up and sourced an AWS long-term access key (LTAK) in your active virtual environment. At the moment, CUAT is the only relevant environment you need to set up.
 
 You’ll likely need to create an LTAK even if you already have one generated for CUAT, as you’ll have to paste your Secret Access Key into your .aws/credentials file*, and unless you have it saved somewhere handy, your only chance to copy it is at the time it’s generated in Kion. 
 
