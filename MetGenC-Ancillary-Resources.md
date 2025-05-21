@@ -103,11 +103,11 @@ Here, regardless of whether you see `No Long-Term Access Keys` reported or if yo
 
 6. Click the account listed under the first dropdown `nsidc-app-cumulus-uat-7314 (941673577314)`, and under the second dropdown, choose `NGAPShApplicationDeveloper`, then complete the process by clicking the `Generate API Key` button.
 
-7. The `Success!` popup provides you your only opportunity to copy the Secret Access Key. Hover over the secret key, choose to copy it and paste it into your credentials file as the value of the aws_secret_access_key, then copy/paste the API Key ID as the value of the aws_access_key_id
+7. The Success! popup provides you with your only opportunity to copy your Secret Access Key. Hover over the secret key, choose to copy it and paste it into your credentials file, replacing TBD at aws_secret_access_key, then copy/paste the API Key ID, replacing TBD at the aws_access_key_id. Now's your time to also paste these into KeePass (or equivalent) if you choose and set an expiration period for three months.
 
-**NOTE**: once the “Success!” popup is closed, so is your window of opportunity to copy the Secret Access Key! If anything went sideways when copying it, or your didn’t copy it, you’ll have to create another LTAK to give yourself another chance to copy it.
+**NOTE**: once the “Success!” popup is closed, so is your window of opportunity to copy the Secret Access Key. If anything went sideways between the popup and your credentials file, and you didn’t immortalize it in a password manager like KeePass, you’ll have to create another LTAK to give yourself another chance to copy it.
 
-With these files now populated with your public and secret key values, head back [here](https://github.com/nsidc/granule-metgen/blob/main/README.md#before-running-metgenc-tips-and-assumptions) to carry on. 
+With the credentials file now populated with your public and secret key values, head back [here](https://github.com/nsidc/granule-metgen/blob/main/README.md#cmr-authentication-and-use-of-collection-metadata) and carry on! 
 
 # 3. Raising MetGenC questions or issues
 If you encounter problems related to MetGenC's use and/or functionality, please file an issue in the [GitHub](https://github.com/nsidc/granule-metgen/issues) repository. If you have questions, you're welcome to run those by Fitz.
