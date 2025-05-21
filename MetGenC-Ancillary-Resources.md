@@ -110,7 +110,7 @@ Here, regardless of whether you see `No Long-Term Access Keys` reported or if yo
 With these files now populated with your public and secret key values, head back [here](https://github.com/nsidc/granule-metgen/blob/main/README.md#before-running-metgenc-tips-and-assumptions) to carry on. 
 
 # 3. Raising MetGenC questions or issues
-If you encounter problems or have questions about anything related to MetGenC, please file an issue in the [GitHub](https://github.com/nsidc/granule-metgen/issues) repository.
+If you encounter problems related to MetGenC's use and/or functionality, please file an issue in the [GitHub](https://github.com/nsidc/granule-metgen/issues) repository. If you have questions, you're welcome to run those by Fitz.
 ![OPS Testing MetGenC (1)](https://github.com/user-attachments/assets/286a7f83-f128-47f2-ad14-82580b79be56)
 
 # 4. Kion
