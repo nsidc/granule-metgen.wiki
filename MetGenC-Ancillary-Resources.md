@@ -21,6 +21,8 @@ GitHub (config file): [granule-metgen/fixtures at main · nsidc/granule-metgen](
 
 Sample data staging location for testing with MetGenC: https://staging-http.apps.int.nsidc.org/staging/SAMPLE_DATA/DUCk_project/NSIDC-0081DUCk/ 
 
+AWS CLI [training](https://www.linkedin.com/learning-login/share?account=42275329&forceAccount=false&redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Faws-for-developers-cli-tips%3Ftrk%3Dshare_ent_url%26shareId%3D%252BznDWJmGSMSYZ3cUugAVZw%253D%253D) which could be helpful / relevant if you choose [Option 2: Use the AWS CLI to Create Configuration Files](https://github.com/nsidc/granule-metgen/blob/main/README.md#option-2-use-the-aws-cli-to-create-configuration-files)
+
 Kion (gateway to the assorted AWS dashboards): https://cloud.earthdata.nasa.gov/ 
 
 UMM-G Granule-Level Metadata Content and Structure Guidelines for Cumulus Ingest v1.2 (Operational): https://nsidc.atlassian.net/wiki/x/awBLFw
