@@ -30,7 +30,7 @@ UMM-G Granule-Level Metadata Content and Structure Guidelines for Cumulus Ingest
 Cloud Notification Mechanism (CNM) Messages Content and Structure Guidelines for Cumulus Ingest v1.2 (Operational): https://nsidc.atlassian.net/wiki/x/RwBLFw
 
 # 2. Fleshing out MetGenC directory structure and AWS credentials 
-There are two MetGenC-related tasks that don't fall within the purview of MetGenC's documentation: some manual directory creation beyond what's installed in your virtual environment (venv) when MetGenC is installed; and creating and populating AWS credentials and config files.
+There are two MetGenC-related tasks that don't fall within the purview of MetGenC's pypi/GitHub README.md documentation: five directories need to be manually added to your virtual environment (venv); and you'll need to populate the credentials file in your hidden aws directory.
 
 ## 2.1 Create directories for MetGenC input and output files
 
@@ -42,18 +42,18 @@ drwxr-xr-x   3 afitzger  staff   96 Feb 20 17:24 lib
 -rw-r--r--   1 afitzger  staff  295 Feb 20 17:24 pyvenv.cfg
 ```
 
-You’ll need to add more directories in order to locally store data files for ingest, a configuration file, and the json output files MetGenC will create. The example below shows the directories that need to be manually created by an operator:
+You’ll need to add three directories in order to locally store data files for: ingest, configuration file(s), and the json output files MetGenC will create. The examples below show the directories that need to be created:
 
-/data --Copy the NSIDC0081-DUCk data files into this /data directory from the [sample data staging location](http://staging-http.apps.int.nsidc.org/staging/SAMPLE_DATA/).
+**/data** --Copy the NSIDC0081-DUCk data files into this /data directory from the [sample data staging location](http://staging-http.apps.int.nsidc.org/staging/SAMPLE_DATA/).
 
-/init --To start, you can either copy the test.ini config from [GitHub](https://github.com/nsidc/granule-metgen/tree/issue-103/fixtures) to use as a template and edit to meet your needs, or create one from scratch by running metgenc init -c init/<name of config file to create>.ini*.
+**/init** --To start, you can either copy the test.ini config from [GitHub](https://github.com/nsidc/granule-metgen/tree/issue-103/fixtures) to use as a template and edit to meet your needs, or create one from scratch by running metgenc init -c init/<name of config file to create>.ini*.
 
-/output --Once you make this directory, create the following two subdirectories. :
+**/output** --Once you make this directory, create the following two subdirectories. :
 
       /cnm
       /ummg
 
-The cnm and ummg directories will be populated by MetGenC when the `metgenc process` command is run.
+The cnm and ummg directories will be populated by MetGenC when the `metgenc process` command is run, whereas operators will have to move or symlink data to the `data` directory, and store the config file (or many of them for many data sets) in the `init` directory.
 
 
 ### 2.1.1 Example directory structure
@@ -72,15 +72,17 @@ The metgenc.log file will be created/added to anytime MetGenC is run.
 $ tree data init output
 data
 └── 0081DUCk
-   ├── NSIDC0081_SEAICE_PS_N25km_20211101_v2.0_DUCk.nc
-   ├── NSIDC0081_SEAICE_PS_S25km_20211103_v2.0_DUCk.nc
+   ├── NSIDC0081_SEAICE_PS_S25km_20211104_v2.0_DUCk.nc
    └── NSIDC0081_SEAICE_PS_S25km_20211105_v2.0_DUCk.nc
 └──init (empty until either "metgenc init" is run to generate a configuration file OR the granule-metgen/fixtures/test.ini from GitHub, or a different .ini, is copied/pasted here)
-   └── test.ini 
+   └── 0081DUCkBRWS.ini 
 └──output (ummg will be populated by MetGenC after "metgenc process" is run, with or without the dry run option, and cnm will be created and/or populated when your data set's config file contains `write_cnm_file = True`)
    ├── cnm**
+   │   ├── NSIDC0081_SEAICE_PS_S25km_20211104_v2.0_DUCk.nc.cnm.json
+   │   └── NSIDC0081_SEAICE_PS_S25km_20211105_v2.0_DUCk.nc.cnm.json
    └── ummg**
-
+       ├── NSIDC0081_SEAICE_PS_S25km_20211104_v2.0_DUCk.nc.json
+       └── NSIDC0081_SEAICE_PS_S25km_20211105_v2.0_DUCk.nc.json
 ```
 
 ## 2.2 Generate AWS long-term access key
