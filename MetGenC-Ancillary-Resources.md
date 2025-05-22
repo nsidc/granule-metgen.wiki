@@ -8,7 +8,8 @@ This document contains a variety of references such as links important webpages 
   * [2.2 Generate AWS long-term access key (LTAK)](#22-generate-aws-long-term-access-key)
     * [2.2.1 To create an LTAK](#221-create-an-ltak)
 - [3. Raising MetGenC questions or issues](#3-raising-metgenc-questions-or-issues)
-- [4. Kion](#4-kion)
+- [4. I've installed MetGenC, now what?](#4-ive-installed-metgenc-now-what)
+- [5. Kion](#5-kion)
 
 # 1. Links to important webpages and documentation
 Pypi: https://pypi.org/project/nsidc-metgenc/  
@@ -117,7 +118,10 @@ With the credentials file now populated with your public and secret key values, 
 If you encounter problems related to MetGenC's use and/or functionality, please file an issue in the [GitHub](https://github.com/nsidc/granule-metgen/issues) repository. If you have questions, you're welcome to run those by Fitz.
 ![OPS Testing MetGenC (1)](https://github.com/user-attachments/assets/286a7f83-f128-47f2-ad14-82580b79be56)
 
-# 4. Kion
+# 4. I've installed MetGenC, now what?
+Add details for running metgenc with netcdf, csv, geotiff, with or without browse.
+
+# 5. Kion
 Kion is your gateway to the AWS Console. To access the AWS dashboards, login to Kion. Navigate to `nsidc-app-cumulus-uat-7314 -> Cloud Access Roles` in the dropdown and choose NGAPShApplicationDeveloper, then , Web Access. This should take you to the AWS Dashboard. First thing: make sure to set it to us Oregon us-west-2, a.k.a. United States (Oregon). From here, you can launch the following:
 
 * S3 - useful in that if data are shown here by UUID only (not time…for some unhelpful reason), you’ve just verifed that the data made it to the staging bucket ->Buckets->nsidc-cumulus-uat-ingest-staging->external->NSIDC-0081DUCk
