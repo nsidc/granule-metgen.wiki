@@ -3,7 +3,7 @@ This document contains a variety of references such as links important webpages 
 # Table of contents
 - [1. Links to important webpages and documentation](#1-links-to-important-webpages-and-documentation)
 - [2. Generate AWS long-term access key (LTAK)](#2-generate-aws-long-term-access-key)
-    * [2.1 To create an LTAK](#21-create-an-ltak)
+    * [2.1 To create an LTAK](#21-to-create-an-ltak)
 - [3. Raising MetGenC questions or issues](#3-raising-metgenc-questions-or-issues)
 - [4. I've installed MetGenC, now what?](#4-ive-installed-metgenc-now-what)
 - [5. Kion](#5-kion)
