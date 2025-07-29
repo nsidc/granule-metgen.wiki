@@ -34,7 +34,7 @@ You’ll likely need to create an LTAK even if you already have one generated fo
 
 *Hint*: If you use KeePass/or another password manager, you can add your CUAT LTAK to it and set an expiration date. LTAKs expire every 60 days, so the expiration date acts as a handy reminder you need to create a new LTAK.
 
-### 2.1 To create an LTAK
+## 2.1 To create an LTAK
 a. Make sure you’re on the NSIDC VPN
 
 b. Sign onto [Kion](https://cloud.earthdata.nasa.gov/) and go to the nsidc-app-cumulus-uat-7314 Project page. *Hint*: If nsidc-app-cumulus-uat-7314 isn’t in your Favorites, you can use the search bar to quickly find this Project link. Once there, click the star icon once in the Project to save it to your Favorites for quick access in the future.
