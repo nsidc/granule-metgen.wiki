@@ -28,7 +28,7 @@ Cloud Notification Mechanism (CNM) Messages Content and Structure Guidelines for
 
 Determining Granule Spatial Representation for Data Producer-Submitted (Metgenned) Data Sets: https://nsidc.atlassian.net/wiki/x/JIwKAw
 
-Determining Granule Spatial Representation for Data Producer-Submitted (Metgenned) Data Sets: https://nsidc.atlassian.net/wiki/x/K7oKAw
+File Name Guidelines for NSIDC Data Sets: https://nsidc.atlassian.net/wiki/x/K7oKAw
 
 # 2. Generate AWS long-term access key
 Running the `metgenc process` command transmits cnm-s messages to AWS to kick off ingest of data and metadata to Cumulus UAT (CUAT), i.e. end-to-end ingest. Before doing this, you'll need to make sure you’ve set up and sourced an AWS long-term access key (LTAK) in your active virtual environment. At the moment, CUAT is the only relevant environment you need to set up.
