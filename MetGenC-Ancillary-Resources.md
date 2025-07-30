@@ -6,7 +6,7 @@ This document contains a variety of references such as links important webpages 
     * [2.1 To create an LTAK](#21-to-create-an-ltak)
 - [3. Raising MetGenC questions or issues](#3-raising-metgenc-questions-or-issues)
 - [4. Kion](#4-kion)
-- [5. CUAT Direct Ingest Collection and Rule Configuration](#5cuat-direct-ingest-collection-and-rule-configuration) 
+- [5. CUAT Direct Ingest Collection and Rule Configuration](#5-cuat-direct-ingest-collection-and-rule-configuration) 
 
 # 1. Links to important webpages and documentation
 Pypi: https://pypi.org/project/nsidc-metgenc/  
