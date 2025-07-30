@@ -6,6 +6,7 @@ This document contains a variety of references such as links important webpages 
     * [2.1 To create an LTAK](#21-to-create-an-ltak)
 - [3. Raising MetGenC questions or issues](#3-raising-metgenc-questions-or-issues)
 - [4. Kion](#4-kion)
+- [5. CUAT Direct Ingest Collection and Rule Configuration](#cuat-direct-ingest-collection-and-rule-configuration) 
 
 # 1. Links to important webpages and documentation
 Pypi: https://pypi.org/project/nsidc-metgenc/  
@@ -76,6 +77,13 @@ Kion is your gateway to the AWS Console. To access the AWS dashboards, login to 
     * Look at the Executions list—if the granules you’ve tested ingesting are listed, click on one.
     * In the page that opens, click on the down triangle next to Cause to see if anything informative is noted, and also look at the execution in Graph View to see what step failed.
 
+# 5. CUAT Direct Ingest Collection and Rule Configuration
+Configuring collections for direct ingest to CUAT differs reasonably from doing this for collections moving from ECS to Cumulus. The primary difference is that there's likely not going to be an existing collection/collection configuration/rule in CUAT. You'll have to add collections that don't exist. And if they do exist, their collection and rule configurations will need significant editing.
 
+a. The CMR Mediator is be your friend: 
+  * CMR Concept, and Title (although this and the Dataset name should match what's on the Pub team Trello card) can be found here.
+  * This is the utility in which you, the operator, will validate and publish a new collection (and tick the ☑️ update box so it auto-updates when tech writers make updates to that version of the collection.
+b. The Cumulus Dashboard is your frenemy:
+  * At the moment, it's necessary to use to configure a collection coniguration and its rule.
 
 
