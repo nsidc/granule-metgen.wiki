@@ -80,10 +80,12 @@ Kion is your gateway to the AWS Console. To access the AWS dashboards, login to 
 # 5. CUAT Direct Ingest Collection and Rule Configuration
 Configuring collections for direct ingest to CUAT differs reasonably from doing this for collections moving from ECS to Cumulus. The primary difference is that there's likely not going to be an existing collection/collection configuration/rule in CUAT. You'll have to add collections that don't exist. And if they do exist, their collection and rule configurations will need significant editing.
 
-a. The CMR Mediator is be your friend: 
+a. The CMR Mediator is your friend: 
   * CMR Concept, and Title (although this and the Dataset name should match what's on the Pub team Trello card) can be found here.
   * This is the utility in which you, the operator, will validate and publish a new collection (and tick the ☑️ update box so it auto-updates when tech writers make updates to that version of the collection.
-b. The Cumulus Dashboard is your frenemy:
-  * At the moment, it's necessary to use to configure a collection coniguration and its rule.
+    * Once a new data set has been published, its CMR State changes from `Create` to `OK`.
+
+b. The Cumulus Dashboard is, however, your frenemy:
+  * At the moment, it's necessary to use the dashboard to configure collections and their rules.
 
 
