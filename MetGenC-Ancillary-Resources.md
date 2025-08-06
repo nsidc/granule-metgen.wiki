@@ -9,8 +9,6 @@ This document contains a variety of references such as links important webpages 
 - [5. CUAT Direct Ingest Collection and Rule Configuration](#5-cuat-direct-ingest-collection-and-rule-configuration) 
 
 # 1. Links to important webpages and documentation
-Pypi: https://pypi.org/project/nsidc-metgenc/  
-
 GitHub (main): https://github.com/nsidc/granule-metgen 
 
 GitHub (issue-filing): https://github.com/nsidc/granule-metgen/issues 
@@ -21,7 +19,8 @@ Sample data staging location for testing with MetGenC: https://staging-http.apps
 
 AWS CLI [training](https://www.linkedin.com/learning-login/share?account=42275329&forceAccount=false&redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Faws-for-developers-cli-tips%3Ftrk%3Dshare_ent_url%26shareId%3D%252BznDWJmGSMSYZ3cUugAVZw%253D%253D) which could be helpful / relevant if you choose [Option 2: Use the AWS CLI to Create Configuration Files](https://github.com/nsidc/granule-metgen/blob/main/README.md#option-2-use-the-aws-cli-to-create-configuration-files)
 
-Kion (gateway to the assorted AWS dashboards): https://cloud.earthdata.nasa.gov/ 
+Kion (gateway to the assorted AWS dashboards): https://cloud.earthdata.nasa.gov/
+For troubleshooting, I recommend going to (USWest2/Oregon) Step Functions -> State Machines -> [nsidc-cumulus-uat-Ingest_UMMG](https://us-west-2.console.aws.amazon.com/states/home?region=us-west-2#/statemachines/view/arn:aws:states:us-west-2:941673577314:stateMachine:nsidc-cumulus-uat-Ingest_UMMG) 
 
 UMM-G Granule-Level Metadata Content and Structure Guidelines for Cumulus Ingest v1.2 (Operational): https://nsidc.atlassian.net/wiki/x/awBLFw
 
@@ -82,8 +81,8 @@ Configuring collections for direct ingest to CUAT differs reasonably from doing 
 
 a. The CMR Mediator is your friend: 
   * CMR Concept, and Title (although this and the Dataset name should match what's on the Pub team Trello card) can be found here.
-  * This is the utility in which you, the operator, will validate and publish a new collection (and tick the ☑️ update box so it auto-updates when tech writers make updates to that version of the collection.
-    * Once a new data set has been published, its CMR State changes from `Create` to `OK`.
+  * This is the utility in which you, the operator, will validate and publish a new collection or an existing collection when changes have been made by a tech writer..
+    * Once a new data set has been published / and existing data set republished, its CMR State changes from `Create` to `OK`.
 
 b. The Cumulus Dashboard is, however, your frenemy:
   * At the moment, it's necessary to use the dashboard to configure collections and their rules.
