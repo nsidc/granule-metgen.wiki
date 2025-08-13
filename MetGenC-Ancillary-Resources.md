@@ -7,6 +7,7 @@ This document contains a variety of references such as links important webpages 
 - [3. Raising MetGenC questions or issues](#3-raising-metgenc-questions-or-issues)
 - [4. Kion](#4-kion)
 - [5. CUAT Direct Ingest Collection and Rule Configuration](#5-cuat-direct-ingest-collection-and-rule-configuration) 
+  - [Collection and Rule Configuration Template](#collection-and-rule-configuration-template)
 
 # 1. Links to important webpages and documentation
 GitHub (main): https://github.com/nsidc/granule-metgen 
@@ -88,7 +89,110 @@ a. The CMR Mediator is your friend:
   * This is the utility in which you, the operator, will validate and publish a new collection or an existing collection when changes have been made by a tech writer..
     * Once a new data set has been published / and existing data set republished, its CMR State changes from `Create` to `OK`.
 
-b. The Cumulus Dashboard is, however, your frenemy:
-  * At the moment, it's necessary to use the dashboard to configure collections and their rules.
+b. The Cumulus Dashboard is merely you frenemy...at best:
+  * At the moment, it's necessary to use the dashboard to configure collections and their rules, however I spend as little time using it as possible since it's log-out happy. Thus, I configure collections and rules by setting them up first in a text file, then copy-pasting the content to the new collection/rule in the Dashboard as I create them. Here's a template (which, for now still assumes everything will be _DUCk something...so when we take this live, I'll take _DUCk references out!!
+
+## Collection and Rule Configuration Template
+```
+Collection template for config and rule configs where:
+XXXX = collection short name (a.k.a. authID)
+EEE = data type extension
+BBBB = the part of the file name that indicates it's the browse file
+MMMM = MimeType (from GCMD)
+CCCCCCCCCCC = CMR CONCEPT ID
+TTTT = data set title
+VVVV = data set version
+
+{
+  "name": "XXXX",
+  "version": "1",
+  "process": "ummg-metadata",
+  "url_path": "XXXX/XXXX/X/{dateFormat(cmrMetadata.TemporalExtent.RangeDateTime.BeginningDateTime, YYYY/MM/DD)}/", | OR  "url_path": "XXXX/XXXX/X/{dateFormat(cmrMetadata.TemporalExtent.SingleDateTime, YYYY/MM/DD)}/",
+  "duplicateHandling": "replace",
+  "granuleId": "^XXXX_.*\\_DUCk.EEE$",
+  "granuleIdExtraction": "^(XXXX_.*\\_DUCk.EEE)$",
+  "reportToEms": true,
+  "sampleFileName": "XXXX_EASE2_G1km_SMAP_SM_DS_20240615_DUCk.EEE",
+  "files": [
+    {
+      "type": "SCIENCE",
+      "regex": "XXXX_.*\\_DUCk.EEE$",
+      "bucket": "protected",
+      "reportToEms": true,
+      "sampleFileName": "XXXX_DUCk.EEE"
+    },
+    {
+      "type": "BROWSE",
+      "regex": "\\.BBBB.EEE$",
+      "bucket": "public",
+      "reportToEms": true,
+      "sampleFileName": "XXXX_DUCk.BBBB.EEE"
+    },
+    {
+      "type": "METADATA",
+      "regex": "\\.EEE\\.json$",
+      "bucket": "public",
+      "reportToEms": true,
+      "sampleFileName": "XXXX_DUCk.EEE.json"
+    },
+    {
+      "type": "METADATA",
+      "regex": "\\.cmr\\.json$",
+      "bucket": "private",
+      "reportToEms": true,
+      "sampleFileName": "XXXX_.EEE.cmr.json"
+    }
+  ],
+  "updatedAt": 1754437849346,
+  "meta": {
+    "checksum": [
+      "ALL"
+    ],
+    "datasetId": "TTTT VVVV",
+    "XMLCMRPost": true,
+    "extensions": {
+      "EEE": [
+        "application/MMMM",
+        "MMMM"
+      ],
+      "json": [
+        "application/json",
+        "JSON"
+      ]
+    },
+    "collectionConceptID": "CCCCCCCCCCC-NSIDC_CUAT",
+    "granuleRecoveryWorkflow": "OrcaRecoveryAdapterWorkflow"
+  }
+}
+
++++++++++++++++++=============================+++++++++++++++
+Rule config where:
+XXXX = collection short name (a.k.a. authID)
+V = version number
+
+
+{
+	"name": "XXXX_DUCk_V",
+	"workflow": "CNM",
+	"provider": "Direct_to_Cumulus_S3",
+	"collection": {
+		"name": "XXXX_DUCk",
+		"version": "1"
+	},
+	"meta": {
+		"executionNamePrefix": "XXXX_DUCk_V"
+	},
+	"queueUrl": "https://sqs.us-west-2.amazonaws.com/941673577314/nsidc-cumulus-uat-ThrottledQueueRate750",
+	"rule": {
+		"type": "kinesis",
+		"arn": "948faf3f-74fc-453c-8abf-0b9e392bccaf",
+		"logEventArn": "01ff3a8f-a82c-4ffd-8031-3cfbebeebe6c",
+		"value": "arn:aws:kinesis:us-west-2:941673577314:stream/nsidc-cumulus-uat-external_notification"
+	},
+	"state": "ENABLED",
+	"updatedAt": 1754437452137,
+	"executionNamePrefix": "XXXX_DUCk_1"
+}
+```
 
 
