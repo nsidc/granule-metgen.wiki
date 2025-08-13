@@ -1,7 +1,7 @@
 This document contains a variety of references such as links important webpages and reference documents; AWS long-term access key (LTAKs)setup,  for to communicate to AWS, and tips for troubleshooting MetGenC ingest errors.
 
 # Table of contents
-- [1. Links to important webpages and documentation](#1-links-to-important-webpages-and-documentation)
+- [1. Links to important and helpful webpages and documentation](#1-links-to-important-and-helpful-webpages-and-documentation)
 - [2. Generate AWS long-term access key (LTAK)](#2-generate-aws-long-term-access-key)
     * [2.1 To create an LTAK](#21-to-create-an-ltak)
 - [3. Raising MetGenC questions or issues](#3-raising-metgenc-questions-or-issues)
@@ -21,6 +21,10 @@ AWS CLI [training](https://www.linkedin.com/learning-login/share?account=4227532
 
 Kion (gateway to the assorted AWS dashboards): https://cloud.earthdata.nasa.gov/
 For troubleshooting, I recommend going to (USWest2/Oregon) Step Functions -> State Machines -> [nsidc-cumulus-uat-Ingest_UMMG](https://us-west-2.console.aws.amazon.com/states/home?region=us-west-2#/statemachines/view/arn:aws:states:us-west-2:941673577314:stateMachine:nsidc-cumulus-uat-Ingest_UMMG) 
+
+CMR Mediator: http://cmr-mediator-ui.apps.int.nsidc.org/providers/NSIDC_CUAT
+
+GCMD Keyword Viewer, MimeTypes: https://gcmd.earthdata.nasa.gov/KeywordViewer/scheme/all/ec1a1350-be24-42e6-a5cc-ccb806793def?gtm_keyword=Mime%20Type&gtm_scheme=MimeType
 
 UMM-G Granule-Level Metadata Content and Structure Guidelines for Cumulus Ingest v1.2 (Operational): https://nsidc.atlassian.net/wiki/x/awBLFw
 
