@@ -1,7 +1,7 @@
 This document contains a variety of references such as links important webpages and reference documents; AWS long-term access key (LTAKs)setup,  for to communicate to AWS, and tips for troubleshooting MetGenC ingest errors.
 
 # Table of contents
-- [1. Links to important and helpful webpages and documentation](#1-links-to-important-and-helpful-webpages-and-documentation)
+- [1. Links to webpages and documentation](#1-links-to-webpages-and-documentation)
 - [2. Generate AWS long-term access key (LTAK)](#2-generate-aws-long-term-access-key)
     * [2.1 To create an LTAK](#21-to-create-an-ltak)
 - [3. Raising MetGenC questions or issues](#3-raising-metgenc-questions-or-issues)
@@ -9,7 +9,7 @@ This document contains a variety of references such as links important webpages 
 - [5. CUAT Direct Ingest Collection and Rule Configuration](#5-cuat-direct-ingest-collection-and-rule-configuration) 
   - [Collection and Rule Configuration Template](#collection-and-rule-configuration-template)
 
-# 1. Links to important webpages and documentation
+# 1. Links to webpages and documentation
 GitHub (main): https://github.com/nsidc/granule-metgen 
 
 GitHub (issue-filing): https://github.com/nsidc/granule-metgen/issues 
@@ -17,6 +17,8 @@ GitHub (issue-filing): https://github.com/nsidc/granule-metgen/issues
 GitHub (config file): [granule-metgen/fixtures at main · nsidc/granule-metgen](https://github.com/nsidc/granule-metgen/tree/main/fixtures) 
 
 Sample data staging location for testing with MetGenC: https://staging-http.apps.int.nsidc.org/staging/SAMPLE_DATA/DUCk_project 
+
+Recordings of MetGenC training sessions (Ely & Suzanne, Alan): https://staging-http.apps.int.nsidc.org/staging/crumlyd/metgenC_training
 
 AWS CLI [training](https://www.linkedin.com/learning-login/share?account=42275329&forceAccount=false&redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Faws-for-developers-cli-tips%3Ftrk%3Dshare_ent_url%26shareId%3D%252BznDWJmGSMSYZ3cUugAVZw%253D%253D) which could be helpful / relevant if you choose [Option 2: Use the AWS CLI to Create Configuration Files](https://github.com/nsidc/granule-metgen/blob/main/README.md#option-2-use-the-aws-cli-to-create-configuration-files)
 
