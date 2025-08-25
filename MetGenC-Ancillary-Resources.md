@@ -2,9 +2,9 @@ This document contains a variety of references such as links important webpages 
 
 # Table of contents
 - [1. Links to webpages and documentation](#1-links-to-webpages-and-documentation)
-- [2. Raising MetGenC questions or issues](#3-raising-metgenc-questions-or-issues)
-- [3. Kion](#4-kion)
-- [4. CUAT Direct Ingest Collection and Rule Configuration](#5-cuat-direct-ingest-collection-and-rule-configuration) 
+- [2. Raising MetGenC questions or issues](#2-raising-metgenc-questions-or-issues)
+- [3. Kion](#3-kion)
+- [4. CUAT Direct Ingest Collection and Rule Configuration](#4-cuat-direct-ingest-collection-and-rule-configuration) 
   - [Cumulus Collection and Rule Configuration Template](#cumulus-collection-and-rule-configuration-template)
 
 # 1. Links to webpages and documentation
