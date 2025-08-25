@@ -7,7 +7,7 @@ This document contains a variety of references such as links important webpages 
 - [3. Raising MetGenC questions or issues](#3-raising-metgenc-questions-or-issues)
 - [4. Kion](#4-kion)
 - [5. CUAT Direct Ingest Collection and Rule Configuration](#5-cuat-direct-ingest-collection-and-rule-configuration) 
-  - [Collection and Rule Configuration Template](#collection-and-rule-configuration-template)
+  - [Cumulus Collection and Rule Configuration Template](#cumulus-collection-and-rule-configuration-template)
 
 # 1. Links to webpages and documentation
 GitHub (main): https://github.com/nsidc/granule-metgen 
@@ -94,7 +94,7 @@ a. The CMR Mediator is your friend:
 b. The Cumulus Dashboard is merely you frenemy...at best:
   * At the moment, it's necessary to use the dashboard to configure collections and their rules, however I spend as little time using it as possible since it's log-out happy. Thus, I configure collections and rules by setting them up first in a text file, then copy-pasting the content to the new collection/rule in the Dashboard as I create them. Here's a template (which, for now still assumes everything will be _DUCk something...so when we take this live, I'll take _DUCk references out!!
 
-## Collection and Rule Configuration Template
+## Cumulus Collection and Rule Configuration Template
 ```
 Collection template for config and rule configs where:
 XXXX = collection short name (a.k.a. authID)
@@ -104,6 +104,7 @@ MMMM = MimeType (from GCMD)
 CCCCCCCCCCC = CMR CONCEPT ID
 TTTT = data set title
 VVVV = data set version
+_______________________
 
 {
   "name": "XXXX",
@@ -170,8 +171,8 @@ VVVV = data set version
 +++++++++++++++++=============================+++++++++++++++
 Rule config where:
 XXXX = collection short name (a.k.a. authID)
-V = version number
-
+V = version number (for data producer-delivered data sets, this will be a single-digit "1", "2", etc.)
+______________________________________________________________________________________________________
 
 {
 	"name": "XXXX_DUCk_V",
@@ -179,9 +180,10 @@ V = version number
 	"provider": "Direct_to_Cumulus_S3",
 	"collection": {
 		"name": "XXXX_DUCk",
-		"version": "1"
+		"version": "V"
 	},
 	"meta": {
+		"responseName": "nsidc-cumulus-uat-external_response",
 		"executionNamePrefix": "XXXX_DUCk_V"
 	},
 	"queueUrl": "https://sqs.us-west-2.amazonaws.com/941673577314/nsidc-cumulus-uat-ThrottledQueueRate750",
