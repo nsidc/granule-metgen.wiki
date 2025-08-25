@@ -5,7 +5,7 @@ This document contains a variety of references such as links important webpages 
 - [2. Raising MetGenC questions or issues](#2-raising-metgenc-questions-or-issues)
 - [3. Kion](#3-kion)
 - [4. CUAT Direct Ingest Collection and Rule Configuration](#4-cuat-direct-ingest-collection-and-rule-configuration) 
-  - [Cumulus Collection and Rule Configuration Template](#cumulus-collection-and-rule-configuration-template)
+  - [4.1 Cumulus Collection and Rule Configuration Template](#41-cumulus-collection-and-rule-configuration-template)
 
 # 1. Links to webpages and documentation
 GitHub (main): https://github.com/nsidc/granule-metgen 
@@ -64,7 +64,7 @@ a. The CMR Mediator is your friend:
 b. The Cumulus Dashboard is merely you frenemy...at best:
   * At the moment, it's necessary to use the dashboard to configure collections and their rules, however I spend as little time using it as possible since it's log-out happy. Thus, I configure collections and rules by setting them up first in a text file, then copy-pasting the content to the new collection/rule in the Dashboard as I create them. Here's a template (which, for now still assumes everything will be _DUCk something...so when we take this live, I'll take _DUCk references out!!
 
-## Cumulus Collection and Rule Configuration Template
+## 4.1 Cumulus Collection and Rule Configuration Template
 ```
 Collection template for config and rule configs where:
 XXXX = collection short name (a.k.a. authID)
