@@ -2,11 +2,9 @@ This document contains a variety of references such as links important webpages 
 
 # Table of contents
 - [1. Links to webpages and documentation](#1-links-to-webpages-and-documentation)
-- [2. Generate AWS long-term access key (LTAK)](#2-generate-aws-long-term-access-key)
-    * [2.1 To create an LTAK](#21-to-create-an-ltak)
-- [3. Raising MetGenC questions or issues](#3-raising-metgenc-questions-or-issues)
-- [4. Kion](#4-kion)
-- [5. CUAT Direct Ingest Collection and Rule Configuration](#5-cuat-direct-ingest-collection-and-rule-configuration) 
+- [2. Raising MetGenC questions or issues](#3-raising-metgenc-questions-or-issues)
+- [3. Kion](#4-kion)
+- [4. CUAT Direct Ingest Collection and Rule Configuration](#5-cuat-direct-ingest-collection-and-rule-configuration) 
   - [Cumulus Collection and Rule Configuration Template](#cumulus-collection-and-rule-configuration-template)
 
 # 1. Links to webpages and documentation
@@ -37,39 +35,11 @@ Determining Granule Spatial Representation for Data Producer-Submitted (Metgenne
 
 File Name Guidelines for NSIDC Data Sets: https://nsidc.atlassian.net/wiki/x/K7oKAw
 
-# 2. Generate AWS long-term access key
-Running the `metgenc process` command transmits cnm-s messages to AWS to kick off ingest of data and metadata to Cumulus UAT (CUAT), i.e. end-to-end ingest. Before doing this, you'll need to make sure you’ve set up and sourced an AWS long-term access key (LTAK) in your active virtual environment. At the moment, CUAT is the only relevant environment you need to set up.
-
-You’ll likely need to create an LTAK even if you already have one generated for CUAT, as you’ll have to paste your Secret Access Key into your .aws/credentials file*, and unless you have it saved somewhere handy, your only chance to copy it is at the time it’s generated in Kion. 
-
-*Hint*: If you use KeePass/or another password manager, you can add your CUAT LTAK to it and set an expiration date. LTAKs expire every 60 days, so the expiration date acts as a handy reminder you need to create a new LTAK.
-
-## 2.1 To create an LTAK
-a. Make sure you’re on the NSIDC VPN
-
-b. Sign onto [Kion](https://cloud.earthdata.nasa.gov/) and go to the nsidc-app-cumulus-uat-7314 Project page. *Hint*: If nsidc-app-cumulus-uat-7314 isn’t in your Favorites, you can use the search bar to quickly find this Project link. Once there, click the star icon once in the Project to save it to your Favorites for quick access in the future.
-
-c. Click the Cloud Management tab.
-
-d. Click the AWS Long-Term Access Keys sub-tab.
-
-Here, regardless of whether you see `No Long-Term Access Keys` reported or if you see the Key ID associated to your account, you’ll still need to create a new key since that’s the only time you’re able to copy the Secret Access Key content to paste it into your credentials file.
-
-e. On the right of the AWS Long-Term Access Keys pane, click the stacked dots (⋮) and click `Create AWS long-term access keys` 
-
-f. Click the account listed under the first dropdown `nsidc-app-cumulus-uat-7314 (941673577314)`, and under the second dropdown, choose `NGAPShApplicationDeveloper`, then complete the process by clicking the `Generate API Key` button.
-
-g. The Success! popup provides you with your only opportunity to copy your Secret Access Key. Hover over the secret key, choose to copy it and paste it into your credentials file, replacing TBD at aws_secret_access_key, then copy/paste the API Key ID, replacing TBD at the aws_access_key_id. Now's your time to also paste these into KeePass (or equivalent) if you choose and set an expiration period for three months.
-
-**NOTE**: once the “Success!” popup is closed, so is your window of opportunity to copy the Secret Access Key. If anything went sideways between the popup and your credentials file, and you didn’t immortalize it in a password manager like KeePass, you’ll have to create another LTAK to give yourself another chance to copy it.
-
-With the credentials file now populated with your public and secret key values, head back [here](https://github.com/nsidc/granule-metgen/blob/main/README.md#cmr-authentication-and-use-of-collection-metadata) and carry on! 
-
-# 3. Raising MetGenC questions or issues
+# 2. Raising MetGenC questions or issues
 If you encounter problems related to MetGenC's use and/or functionality, please file an issue in the [GitHub](https://github.com/nsidc/granule-metgen/issues) repository. If you have questions, you're welcome to run those by Fitz.
 ![OPS Testing MetGenC (1)](https://github.com/user-attachments/assets/286a7f83-f128-47f2-ad14-82580b79be56)
 
-# 4. Kion
+# 3. Kion
 Kion is your gateway to the AWS Console. To access the AWS dashboards, login to Kion. Navigate to `nsidc-app-cumulus-uat-7314 -> Cloud Access Roles` in the dropdown and choose NGAPShApplicationDeveloper, then , Web Access. This should take you to the AWS Dashboard. First thing: make sure to set it to us Oregon us-west-2, a.k.a. United States (Oregon). From here, you can launch the following:
 
 * S3 - useful in that if data are shown here by UUID only (not time…for some unhelpful reason), you’ve just verifed that the data made it to the staging bucket ->Buckets->nsidc-cumulus-uat-ingest-staging->external->NSIDC-0081DUCk
@@ -83,7 +53,7 @@ Kion is your gateway to the AWS Console. To access the AWS dashboards, login to 
     * Look at the Executions list—if the granules you’ve tested ingesting are listed, click on one.
     * In the page that opens, click on the down triangle next to Cause to see if anything informative is noted, and also look at the execution in Graph View to see what step failed.
 
-# 5. CUAT Direct Ingest Collection and Rule Configuration
+# 4. CUAT Direct Ingest Collection and Rule Configuration
 Configuring collections for direct ingest to CUAT differs reasonably from doing this for collections moving from ECS to Cumulus. The primary difference is that there's likely not going to be an existing collection/collection configuration/rule in CUAT. You'll have to add collections that don't exist. And if they do exist, their collection and rule configurations will need significant editing.
 
 a. The CMR Mediator is your friend: 
