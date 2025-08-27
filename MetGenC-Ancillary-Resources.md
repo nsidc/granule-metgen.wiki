@@ -1,10 +1,10 @@
-This document contains a variety of references such as links important webpages and reference documents; AWS long-term access key (LTAKs)setup,  for to communicate to AWS, and tips for troubleshooting MetGenC ingest errors.
+This document contains a variety of references such as links important webpages and reference documents; AWS long-term access key,  for to communicate to AWS, and tips for troubleshooting MetGenC ingest errors.
 
 # Table of contents
 - [1. Links to webpages and documentation](#1-links-to-webpages-and-documentation)
 - [2. Raising MetGenC questions or issues](#2-raising-metgenc-questions-or-issues)
 - [3. Kion](#3-kion)
-- [4. CUAT Direct Ingest Collection and Rule Configuration](#4-cuat-direct-ingest-collection-and-rule-configuration) 
+- [4. Direct Ingest Collection and Rule Configuration](#4-direct-ingest-collection-and-rule-configuration) 
   - [4.1 Cumulus Collection and Rule Configuration Template](#41-cumulus-collection-and-rule-configuration-template)
 
 # 1. Links to webpages and documentation
@@ -23,7 +23,7 @@ AWS CLI [training](https://www.linkedin.com/learning-login/share?account=4227532
 Kion (gateway to the assorted AWS dashboards): https://cloud.earthdata.nasa.gov/
 For troubleshooting, I recommend going to (USWest2/Oregon) Step Functions -> State Machines -> [nsidc-cumulus-uat-Ingest_UMMG](https://us-west-2.console.aws.amazon.com/states/home?region=us-west-2#/statemachines/view/arn:aws:states:us-west-2:941673577314:stateMachine:nsidc-cumulus-uat-Ingest_UMMG) 
 
-CMR Mediator: http://cmr-mediator-ui.apps.int.nsidc.org/providers/NSIDC_CUAT
+CMR Mediator: http://cmr-mediator-ui.apps.int.nsidc.org/providers/NSIDC_CUAT or http://cmr-mediator-ui.apps.int.nsidc.org/providers/NSIDC_CPRD
 
 GCMD Keyword Viewer, MimeTypes: https://gcmd.earthdata.nasa.gov/KeywordViewer/scheme/all/ec1a1350-be24-42e6-a5cc-ccb806793def?gtm_keyword=Mime%20Type&gtm_scheme=MimeType
 
@@ -48,18 +48,18 @@ Kion is your gateway to the AWS Console. To access the AWS dashboards, login to 
     * If the graphs indicate that your files made it here, but you don’t see them in the Cumulus Dashboard, this likely indicates something is amiss with the collection configuration or rule.
     * Check the config and rule content against a collection known to be ingesting correctly. The ARN values (arn & logEventArn) using the same kinesis streams should be identical. If they aren’t that’s your problem. If they are identical, check for other problems (easiest to copy content and run a diff between that and a known-ingesting collection’s. 
 
-* Step Functions - useful for looking at CUAT ingest failure details (easier to read here than from within the cumulus dashboard) as to what may be wrong with a collection’s rule or config details if ingest appears to barf. Open the Step Functions dashboard and navigate to: 
+* Step Functions - useful for looking at ingest failure details (easier to read here than from within the cumulus dashboard) as to what may be wrong with a collection’s rule or config details if ingest appears to barf. Open the Step Functions dashboard and navigate to: 
     * Step Functions/State machines/State machine: [nsidc-cumulus-uat-Ingest_UMMG](https://us-west-2.console.aws.amazon.com/states/home?region=us-west-2#/statemachines/view/arn:aws:states:us-west-2:941673577314:stateMachine:nsidc-cumulus-uat-Ingest_UMMG)
     * Look at the Executions list—if the granules you’ve tested ingesting are listed, click on one.
     * In the page that opens, click on the down triangle next to Cause to see if anything informative is noted, and also look at the execution in Graph View to see what step failed.
 
-# 4. CUAT Direct Ingest Collection and Rule Configuration
-Configuring collections for direct ingest to CUAT differs reasonably from doing this for collections moving from ECS to Cumulus. The primary difference is that there's likely not going to be an existing collection/collection configuration/rule in CUAT. You'll have to add collections that don't exist. And if they do exist, their collection and rule configurations will need significant editing.
+# 4. Direct Ingest Collection and Rule Configuration
+Configuring collections for direct ingest to CUAT/CPRD differs reasonably from doing this for collections moving from ECS to Cumulus. The primary difference is that there's not necessarily going to be an existing collection/collection configuration/rule for your collection. Thus, you'll be responsible for adding collections that don't exist. If the collection you need to ingest does exist, its collection and rule configurations will need to be edited see [4.1 Cumulus Collection and Rule Configuration Template](#41-cumulus-collection-and-rule-configuration-template) or just scroll down a wee bit.
 
-a. The CMR Mediator is your friend: 
-  * CMR Concept, and Title (although this and the Dataset name should match what's on the Pub team Trello card) can be found here.
-  * This is the utility in which you, the operator, will validate and publish a new collection or an existing collection when changes have been made by a tech writer..
-    * Once a new data set has been published / and existing data set republished, its CMR State changes from `Create` to `OK`.
+a. ~~The CMR Mediator is your friend:~~ I believe this is now irrelevant as it's to be taken on by the Tech Writers!!  
+  * ~~CMR Concept, and Title (although this and the Dataset name should match what's on the Pub team Trello card) can be found here.~~
+  * ~~This is the utility in which you, the operator, will validate and publish a new collection or an existing collection when changes have been made by a tech writer.~~
+  * ~~Once a new data set has been published / and existing data set republished, its CMR State changes from `Create` to `OK`.~~
 
 b. The Cumulus Dashboard is merely you frenemy...at best:
   * At the moment, it's necessary to use the dashboard to configure collections and their rules, however I spend as little time using it as possible since it's log-out happy. Thus, I configure collections and rules by setting them up first in a text file, then copy-pasting the content to the new collection/rule in the Dashboard as I create them. Here's a template (which, for now still assumes everything will be _DUCk something...so when we take this live, I'll take _DUCk references out!!
@@ -74,6 +74,9 @@ MMMM = MimeType (from GCMD)
 CCCCCCCCCCC = CMR CONCEPT ID
 TTTT = data set title
 VVVV = data set version
+NNN = environment (uat or prod)
+`DUCk` is of course a made up file name, collection name suffix, relevant only for testing for the MetGenC development effort, and will
+be edited out of this Wiki page on October 1 (or there abouts when SIPSMetgen is no longer used).
 _______________________
 
 {
@@ -133,7 +136,7 @@ _______________________
         "JSON"
       ]
     },
-    "collectionConceptID": "CCCCCCCCCCC-NSIDC_CUAT",
+    "collectionConceptID": "CCCCCCCCCCC-NSIDC_CUAT or _CPRD",
     "granuleRecoveryWorkflow": "OrcaRecoveryAdapterWorkflow"
   }
 }
@@ -142,6 +145,7 @@ _______________________
 Rule config where:
 XXXX = collection short name (a.k.a. authID)
 V = version number (for data producer-delivered data sets, this will be a single-digit "1", "2", etc.)
+RRR = ThrottledQueueRate setting: 5, 200, 500, 750
 ______________________________________________________________________________________________________
 
 {
@@ -153,15 +157,15 @@ ________________________________________________________________________________
 		"version": "V"
 	},
 	"meta": {
-		"responseName": "nsidc-cumulus-uat-external_response",
+		"responseName": "nsidc-cumulus-nnn-external_response",
 		"executionNamePrefix": "XXXX_DUCk_V"
 	},
-	"queueUrl": "https://sqs.us-west-2.amazonaws.com/941673577314/nsidc-cumulus-uat-ThrottledQueueRate750",
+	"queueUrl": "https://sqs.us-west-2.amazonaws.com/941673577314/nsidc-cumulus-nnn-ThrottledQueueRateRRR",
 	"rule": {
 		"type": "kinesis",
 		"arn": "948faf3f-74fc-453c-8abf-0b9e392bccaf",
 		"logEventArn": "01ff3a8f-a82c-4ffd-8031-3cfbebeebe6c",
-		"value": "arn:aws:kinesis:us-west-2:941673577314:stream/nsidc-cumulus-uat-external_notification"
+		"value": "arn:aws:kinesis:us-west-2:941673577314:stream/nsidc-cumulus-nnn-external_notification"
 	},
 	"state": "ENABLED",
 	"updatedAt": 1754437452137,
