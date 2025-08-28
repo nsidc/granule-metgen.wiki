@@ -160,12 +160,12 @@ ________________________________________________________________________________
 		"responseName": "nsidc-cumulus-nnn-external_response",
 		"executionNamePrefix": "XXXX_DUCk_V"
 	},
-	"queueUrl": "https://sqs.us-west-2.amazonaws.com/941673577314/nsidc-cumulus-nnn-ThrottledQueueRateRRR",
+	"queueUrl": "<your desired nsidc-cumulus-nnn-ThrottledQueueRateRRR rate url>",
 	"rule": {
 		"type": "kinesis",
-		"arn": "948faf3f-74fc-453c-8abf-0b9e392bccaf",
-		"logEventArn": "01ff3a8f-a82c-4ffd-8031-3cfbebeebe6c",
-		"value": "arn:aws:kinesis:us-west-2:941673577314:stream/nsidc-cumulus-nnn-external_notification"
+		"arn": "<some arn>",
+		"logEventArn": "<some logEventArn>",
+		"value": "<some value...>/nsidc-cumulus-nnn-external_notification"
 	},
 	"state": "ENABLED",
 	"updatedAt": 1754437452137,
