@@ -1,4 +1,32 @@
-Change Log README.md
+Changes made to README.md
+
+3 Sept 2025 - removed authentication section
+
+```
+## CMR Authentication and use of Collection Metadata
+
+MetGenC will attempt to authenticate with Earthdata Login (EDL) credentials
+to retrieve collection metadata. If authentication fails,
+collection metadata will not be accessible to help compensate for metadata elements
+missing from science files or a data set's configuration (.ini) file.
+
+Always export the following variables to your environment before running
+`metgenc process` (there's more on what this entails to come):
+
+    $ export EARTHDATA_USERNAME=your-EDL-user-name
+    $ export EARTHDATA_PASSWORD=your-EDL-password
+
+If you have a different user name/password combo for UAT from that of the PROD
+environment, be sure to set the values appropriate for the environment you're
+ingesting to.
+
+If collection metadata are unavailable either due to an authentication failure
+or because the collection information doesn't yet exist in CMR, MetGenC will
+continue processing with the information available from the .ini file and the
+science files.
+```
+
+
 
 In the beginning, metgenc was going to be tested locally on people's machines in a VENV. This has evolved, however, and metgenc will now be run via a VM in the staging environment on nusnow.
 
