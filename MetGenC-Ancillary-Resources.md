@@ -19,9 +19,7 @@ GitHub (issue-filing): https://github.com/nsidc/granule-metgen/issues
 
 GitHub (config file): [granule-metgen/fixtures at main · nsidc/granule-metgen](https://github.com/nsidc/granule-metgen/tree/main/fixtures) 
 
-Sample data staging location for testing with MetGenC: https://staging-http.apps.int.nsidc.org/staging/SAMPLE_DATA/DUCk_project 
-
-Data staging locations for actual ingest of actual collections: 
+Staging Data locations for MetGenC ingest: 
  * /disks/sidads_staging/SNOWEX_metgenc
  * /disks/sidads_staging/team1_metgen/
  * /disks/restricted_ftp/ops_data/incoming/HMA (looks like this used to, at least, be a metgen staging dir)
@@ -29,14 +27,11 @@ Data staging locations for actual ingest of actual collections:
 
 Recordings of MetGenC training sessions (Ely & Suzanne, Alan, Jessica, and NISE_A2 D2C ingest training): https://staging-http.apps.int.nsidc.org/staging/crumlyd/metgenC_training
 
-AWS CLI [training](https://www.linkedin.com/learning-login/share?account=42275329&forceAccount=false&redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Faws-for-developers-cli-tips%3Ftrk%3Dshare_ent_url%26shareId%3D%252BznDWJmGSMSYZ3cUugAVZw%253D%253D) which could be helpful / relevant if you choose [Option 2: Use the AWS CLI to Create Configuration Files](https://github.com/nsidc/granule-metgen/blob/main/README.md#option-2-use-the-aws-cli-to-create-configuration-files)
-
 Kion (gateway to the assorted AWS dashboards): https://cloud.earthdata.nasa.gov/
-For troubleshooting, I recommend going to (USWest2/Oregon) Step Functions -> State Machines -> [nsidc-cumulus-uat-Ingest_UMMG](https://us-west-2.console.aws.amazon.com/states/home?region=us-west-2#/statemachines/view/arn:aws:states:us-west-2:941673577314:stateMachine:nsidc-cumulus-uat-Ingest_UMMG) 
 
 CMR Mediator: http://cmr-mediator-ui.apps.int.nsidc.org/providers/NSIDC_CUAT or http://cmr-mediator-ui.apps.int.nsidc.org/providers/NSIDC_CPRD
 
-GCMD Keyword Viewer, MimeTypes: https://gcmd.earthdata.nasa.gov/KeywordViewer/scheme/all/ec1a1350-be24-42e6-a5cc-ccb806793def?gtm_keyword=Mime%20Type&gtm_scheme=MimeType
+GCMD Keyword Viewer - MimeTypes: https://gcmd.earthdata.nasa.gov/KeywordViewer/scheme/all/ec1a1350-be24-42e6-a5cc-ccb806793def?gtm_keyword=Mime%20Type&gtm_scheme=MimeType
 
 UMM-G Granule-Level Metadata Content and Structure Guidelines for Cumulus Ingest v1.2 (Operational): https://nsidc.atlassian.net/wiki/x/awBLFw
 
@@ -94,16 +89,16 @@ Keeping .ini files in /share/apps/metgenc/init will keep them safe from being wi
 For example: `metgenc process -d -c /share/apps/metgenc/init/SNEX23_CSU_GPR.ini -e <prod or uat> -n 1`
 
 # 5. Kion
-Kion is your gateway to the AWS Console. To access the AWS dashboards, login to Kion. Navigate to `nsidc-app-cumulus-uat-7314 -> Cloud Access Roles` in the dropdown and choose NGAPShApplicationDeveloper, then , Web Access. This should take you to the AWS Dashboard. First thing: make sure to set it to us Oregon us-west-2, a.k.a. United States (Oregon). From here, you can launch the following:
+Kion is your gateway to the AWS Console. To access the AWS dashboards, login to Kion. Navigate to `nsidc-app-cumulus-<uat or prod>-7314 -> Cloud Access Roles` in the dropdown and choose NGAPShApplicationDeveloper, then , Web Access. This should take you to the AWS Dashboard. First thing: make sure to set it to us Oregon us-west-2, a.k.a. United States (Oregon). From here, you can launch the following:
 
-* S3 - useful in that if data are shown here by UUID only (not time…for some unhelpful reason), you’ve just verifed that the data made it to the staging bucket ->Buckets->nsidc-cumulus-uat-ingest-staging->external->NSIDC-0081DUCk
+* S3 - useful to check that in ->Buckets->nsidc-cumulus-<uat or prod>-ingest-staging->external, the collection you've ingested with metgenc is present, and contains the files the cnm indicates should be here. Organized by UUID; the UUID is printed to screen when you run metgenc process and is written to the metgenc log for that processing run, so you can copy a chunk of it and search here to find a specific set of files.
 
-* Kinesis - useful for checking that metgenc handed off data to AWS. Go to Data streams->nsidc-cumulus-uat-external_notification/Monitoring. The Incoming Data and PutRecord graphs, when you place your cursor within the actual graphs, should reflect signs of activity happening with your granules. 
+* Kinesis - useful for checking that metgenc handed off data to AWS. Go to Data streams->nsidc-cumulus-<uat or prod>-external_notification/Monitoring. The Incoming Data and PutRecord graphs, when you place your cursor within the actual graphs, should reflect signs of activity happening with your granules. 
     * If the graphs indicate that your files made it here, but you don’t see them in the Cumulus Dashboard, this likely indicates something is amiss with the collection configuration or rule.
     * Check the config and rule content against a collection known to be ingesting correctly. The ARN values (arn & logEventArn) using the same kinesis streams should be identical. If they aren’t that’s your problem. If they are identical, check for other problems (easiest to copy content and run a diff between that and a known-ingesting collection’s. 
 
 * Step Functions - useful for looking at ingest failure details (easier to read here than from within the cumulus dashboard) as to what may be wrong with a collection’s rule or config details if ingest appears to barf. Open the Step Functions dashboard and navigate to: 
-    * Step Functions/State machines/State machine: [nsidc-cumulus-uat-Ingest_UMMG](https://us-west-2.console.aws.amazon.com/states/home?region=us-west-2#/statemachines/view/arn:aws:states:us-west-2:941673577314:stateMachine:nsidc-cumulus-uat-Ingest_UMMG)
+    * Step Functions/State machines/State machine: [nsidc-cumulus-<uat or prod>-Ingest_UMMG]
     * Look at the Executions list—if the granules you’ve tested ingesting are listed, click on one.
     * In the page that opens, click on the down triangle next to Cause to see if anything informative is noted, and also look at the execution in Graph View to see what step failed.
 
@@ -217,9 +212,9 @@ ________________________________________________________________________________
 	"queueUrl": "<your desired nsidc-cumulus-nnn-ThrottledQueueRateRRR rate url>",
 	"rule": {
 		"type": "kinesis",
-		"arn": "<some arn>",
-		"logEventArn": "<some logEventArn>",
-		"value": "<some value...>/nsidc-cumulus-nnn-external_notification"
+		"arn": "<arn ID>",
+		"logEventArn": "<logEventArn ID>",
+		"value": "<arn kinesis stream name>/nsidc-cumulus-nnn-external_notification"
 	},
 	"state": "ENABLED",
 	"updatedAt": 1754437452137,
