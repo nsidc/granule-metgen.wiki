@@ -3,10 +3,14 @@ This document contains a variety of references such as links important webpages 
 # Table of contents
 - [1. Links to webpages and documentation](#1-links-to-webpages-and-documentation)
 - [2. Raising MetGenC questions or issues](#2-raising-metgenc-questions-or-issues)
-- [3. MetGenC log location and checking logs archive status](#3-metgenc-log-location-and-checking-logs-archive-status)
-- [4. Kion](#4-kion)
-- [5. Direct Ingest Collection and Rule Configuration](#5-direct-ingest-collection-and-rule-configuration) 
-  - [5.1 Cumulus Collection and Rule Configuration Template](#51-cumulus-collection-and-rule-configuration-template)
+- [3. Writable mounts for MetGenC
+  - [3.1 MetGenC log details](#3-metgenc-log-details)
+- [4. Recommended directory paths in .ini files](#4-recommended-directory-paths-in-.ini-files)
+  - [4.1 Remote path content in .ini example](#41-remote-path-content-in-ini-example)
+  - [4.2 Recommended .ini file location](#42-recommended-.ini-file-location)
+- [5. Kion](#4-kion)
+- [6. Direct Ingest Collection and Rule Configuration](#5-direct-ingest-collection-and-rule-configuration) 
+  - [6.1 Cumulus Collection and Rule Configuration Template](#51-cumulus-collection-and-rule-configuration-template)
 
 # 1. Links to webpages and documentation
 GitHub (main): https://github.com/nsidc/granule-metgen 
@@ -17,7 +21,13 @@ GitHub (config file): [granule-metgen/fixtures at main · nsidc/granule-metgen](
 
 Sample data staging location for testing with MetGenC: https://staging-http.apps.int.nsidc.org/staging/SAMPLE_DATA/DUCk_project 
 
-Recordings of MetGenC training sessions (Ely & Suzanne, Alan): https://staging-http.apps.int.nsidc.org/staging/crumlyd/metgenC_training
+Data staging locations for actual ingest of actual collections: 
+ * /disks/sidads_staging/SNOWEX_metgenc
+ * /disks/sidads_staging/team1_metgen/
+ * /disks/restricted_ftp/ops_data/incoming/HMA (looks like this used to, at least, be a metgen staging dir)
+ * /disks/restricted_ftp/ops_data/incoming/SMAP (looks like this used to, at least, be a metgen staging dir)
+
+Recordings of MetGenC training sessions (Ely & Suzanne, Alan, Jessica, and NISE_A2 D2C ingest training): https://staging-http.apps.int.nsidc.org/staging/crumlyd/metgenC_training
 
 AWS CLI [training](https://www.linkedin.com/learning-login/share?account=42275329&forceAccount=false&redirect=https%3A%2F%2Fwww.linkedin.com%2Flearning%2Faws-for-developers-cli-tips%3Ftrk%3Dshare_ent_url%26shareId%3D%252BznDWJmGSMSYZ3cUugAVZw%253D%253D) which could be helpful / relevant if you choose [Option 2: Use the AWS CLI to Create Configuration Files](https://github.com/nsidc/granule-metgen/blob/main/README.md#option-2-use-the-aws-cli-to-create-configuration-files)
 
@@ -40,12 +50,50 @@ File Name Guidelines for NSIDC Data Sets: https://nsidc.atlassian.net/wiki/x/K7o
 If you encounter problems related to MetGenC's use and/or functionality, please file an issue in the [GitHub](https://github.com/nsidc/granule-metgen/issues) repository. If you have questions, you're welcome to run those by Fitz.
 ![OPS Testing MetGenC (1)](https://github.com/user-attachments/assets/286a7f83-f128-47f2-ad14-82580b79be56)
 
-# 3. MetGenC log location and checking logs archive status
-MetGenC writes an individual log for each processing run. The log file generated is written by default to /share/logs/metgenc and therein will be named based upon the .ini file run with processing: `metgenc-{config-name}-{timestamp}.log`. 
- - The log write directory can be changed as long as it's pointed to an existing, writable directory as the operator chooses by editing log_dir = in the .ini file
- - Logs in /share/logs/metgenc are set to archive daily. This can be checked by running `systemctl list-timers | grep logrotate` from the vm's \~metgenc directory, or at /share/logs/metgenc, to see when the last logrotate.service was run. 
+# 3. Writable mounts for MetGenC
+There are two writeable directories mounted to the VM:
+ - /share/apps/metgenc is the directory recommended for writing ummg and cnm output files and for storing ini files
+ - /share/logs/metgenc is the directory where logs are written by default when metgenc's init command is used to create an .ini file. If an existing .ini file is copied, make sure the [Settings] section contains `log_dir = /share/logs/metgenc`. 
+## 3.1 MetGenC log details
+MetGenC writes an individual log each time metgenc process is run; by default the log is written to /share/logs/metgenc. Therein, the log will be named based upon the .ini file run with processing + the processing timestamp: `metgenc-{config-name}-{timestamp}.log`. 
+ - The log write directory may be changed as long as it's pointed to an existing, writable directory as the operator chooses by editing log_dir = in the .ini file
+ - Logs in /share/logs/metgenc are set to archive daily. This can be checked by running `systemctl list-timers | grep logrotate` from the vm's \~metgenc directory, or at /share/logs/metgenc, to see when the last logrotate.service was run.
 
-# 4. Kion
+# 4. Recommended directory paths in .ini files
+It's recommended that data are staged remotely to keep the MetGenC vm streamlined and so during Blue/Green swaps no important files are lost such as: .ini, and output cnm/ummg files or examples you've left for future ingest.
+## 4.1 Remote path content in .ini example
+```
+[Source]
+#all of the following are pointing off-vm to where there's plenty of storage volume to accommodate the staged data, premet, and spatial files.
+data_dir = /disks/sidads_staging/SNOWEX_metgen/SNEX23_CSU_GPR_metgen/data
+premet_dir = /disks/sidads_staging/SNOWEX_metgen/SNEX23_CSU_GPR_metgen/premet
+spatial_dir = /disks/sidads_staging/SNOWEX_metgen/SNEX23_CSU_GPR_metgen/spatial
+
+[Collection]
+auth_id = SNEX23_CSU_GPR
+version = 1
+provider = SnowEx
+
+[Destination]
+local_output_dir = /share/apps/metgenc/SNEX23_CSU_GPR/output #output files written off-vm to where they're safe from Blue/Green swaps and archived...however, keep these output directories tidy following successful ingest to CPRD!! When the collection's directory is made and output is made, remember to also make subdirectories ummg/ and cnm/ under output/
+ummg_dir = ummg
+kinesis_stream_name = nsidc-cumulus-${environment}-external_notification
+staging_bucket_name = nsidc-cumulus-${environment}-ingest-staging
+write_cnm_file = True
+overwrite_ummg = True
+
+[Spatial]
+spatial_polygon_enabled = false
+
+[Settings]
+checksum_type = SHA256
+log_dir = /share/logs/metgenc #logs written off-vm where they're also compressed/archived
+```
+## 4.2 Recommended .ini file location
+Keeping .ini files in /share/apps/metgenc/init will keep them safe from being wiped out during Blue/Green swaps and here they'll also be backed up.
+For example: `metgenc process -d -c /share/apps/metgenc/init/SNEX23_CSU_GPR.ini -e <prod or uat> -n 1`
+
+# 5. Kion
 Kion is your gateway to the AWS Console. To access the AWS dashboards, login to Kion. Navigate to `nsidc-app-cumulus-uat-7314 -> Cloud Access Roles` in the dropdown and choose NGAPShApplicationDeveloper, then , Web Access. This should take you to the AWS Dashboard. First thing: make sure to set it to us Oregon us-west-2, a.k.a. United States (Oregon). From here, you can launch the following:
 
 * S3 - useful in that if data are shown here by UUID only (not time…for some unhelpful reason), you’ve just verifed that the data made it to the staging bucket ->Buckets->nsidc-cumulus-uat-ingest-staging->external->NSIDC-0081DUCk
@@ -59,7 +107,7 @@ Kion is your gateway to the AWS Console. To access the AWS dashboards, login to 
     * Look at the Executions list—if the granules you’ve tested ingesting are listed, click on one.
     * In the page that opens, click on the down triangle next to Cause to see if anything informative is noted, and also look at the execution in Graph View to see what step failed.
 
-# 5. Direct Ingest Collection and Rule Configuration
+# 6. Direct Ingest Collection and Rule Configuration
 Configuring collections for direct ingest to CUAT/CPRD differs reasonably from doing this for collections moving from ECS to Cumulus. The primary difference is that there's not necessarily going to be an existing collection/collection configuration/rule for your collection. Thus, you'll be responsible for adding collections that don't exist. If the collection you need to ingest does exist, its collection and rule configurations will need to be edited see [4.1 Cumulus Collection and Rule Configuration Template](#41-cumulus-collection-and-rule-configuration-template) or just scroll down a wee bit.
 
 a. ~~The CMR Mediator is your friend:~~ I believe this is now irrelevant as it's to be taken on by the Tech Writers!!  
@@ -70,7 +118,7 @@ a. ~~The CMR Mediator is your friend:~~ I believe this is now irrelevant as it's
 b. The Cumulus Dashboard is merely you frenemy...at best:
   * At the moment, it's necessary to use the dashboard to configure collections and their rules, however I spend as little time using it as possible since it's log-out happy. Thus, I configure collections and rules by setting them up first in a text file, then copy-pasting the content to the new collection/rule in the Dashboard as I create them. Here's a template (which, for now still assumes everything will be _DUCk something...so when we take this live, I'll take _DUCk references out!!
 
-## 5.1 Cumulus Collection and Rule Configuration Template
+## 6.1 Cumulus Collection and Rule Configuration Template
 ```
 Collection template for config and rule configs where:
 XXXX = collection short name (a.k.a. authID)
