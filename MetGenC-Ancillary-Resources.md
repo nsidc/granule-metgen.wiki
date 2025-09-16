@@ -3,7 +3,7 @@ This document contains a variety of references such as links important webpages 
 # Table of contents
 - [1. Links to webpages and documentation](#1-links-to-webpages-and-documentation)
 - [2. Raising MetGenC questions or issues](#2-raising-metgenc-questions-or-issues)
-- [3. Writable mounts for MetGenC
+- [3. Writable mounts for MetGenC](#3-writable-mounts-for-metgenc)
   - [3.1 MetGenC log details](#3-metgenc-log-details)
 - [4. Recommended directory paths in .ini files](#4-recommended-directory-paths-in-.ini-files)
   - [4.1 Remote path content in .ini example](#41-remote-path-content-in-ini-example)
