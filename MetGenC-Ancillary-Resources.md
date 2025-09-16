@@ -3,9 +3,10 @@ This document contains a variety of references such as links important webpages 
 # Table of contents
 - [1. Links to webpages and documentation](#1-links-to-webpages-and-documentation)
 - [2. Raising MetGenC questions or issues](#2-raising-metgenc-questions-or-issues)
-- [3. Kion](#3-kion)
-- [4. Direct Ingest Collection and Rule Configuration](#4-direct-ingest-collection-and-rule-configuration) 
-  - [4.1 Cumulus Collection and Rule Configuration Template](#41-cumulus-collection-and-rule-configuration-template)
+- [3. MetGenC log location and checking logs archive status](#3-metgenc-log-location-and-checking-logs-archive-status)
+- [4. Kion](#4-kion)
+- [5. Direct Ingest Collection and Rule Configuration](#5-direct-ingest-collection-and-rule-configuration) 
+  - [5.1 Cumulus Collection and Rule Configuration Template](#51-cumulus-collection-and-rule-configuration-template)
 
 # 1. Links to webpages and documentation
 GitHub (main): https://github.com/nsidc/granule-metgen 
@@ -39,7 +40,12 @@ File Name Guidelines for NSIDC Data Sets: https://nsidc.atlassian.net/wiki/x/K7o
 If you encounter problems related to MetGenC's use and/or functionality, please file an issue in the [GitHub](https://github.com/nsidc/granule-metgen/issues) repository. If you have questions, you're welcome to run those by Fitz.
 ![OPS Testing MetGenC (1)](https://github.com/user-attachments/assets/286a7f83-f128-47f2-ad14-82580b79be56)
 
-# 3. Kion
+# 3. MetGenC log location and checking logs archive status
+MetGenC writes an individual log for each processing run. The log file generated is written by default to /share/logs/metgenc and therein will be named based upon the .ini file run with processing: `metgenc-{config-name}-{timestamp}.log`. 
+ - The log write directory can be changed as long as it's pointed to an existing, writable directory as the operator chooses by editing log_dir = in the .ini file
+ - Logs in /share/logs/metgenc are set to archive daily. This can be checked by running `systemctl list-timers | grep logrotate` from the vm's \~metgenc directory, or at /share/logs/metgenc, to see when the last logrotate.service was run. 
+
+# 4. Kion
 Kion is your gateway to the AWS Console. To access the AWS dashboards, login to Kion. Navigate to `nsidc-app-cumulus-uat-7314 -> Cloud Access Roles` in the dropdown and choose NGAPShApplicationDeveloper, then , Web Access. This should take you to the AWS Dashboard. First thing: make sure to set it to us Oregon us-west-2, a.k.a. United States (Oregon). From here, you can launch the following:
 
 * S3 - useful in that if data are shown here by UUID only (not time…for some unhelpful reason), you’ve just verifed that the data made it to the staging bucket ->Buckets->nsidc-cumulus-uat-ingest-staging->external->NSIDC-0081DUCk
@@ -53,7 +59,7 @@ Kion is your gateway to the AWS Console. To access the AWS dashboards, login to 
     * Look at the Executions list—if the granules you’ve tested ingesting are listed, click on one.
     * In the page that opens, click on the down triangle next to Cause to see if anything informative is noted, and also look at the execution in Graph View to see what step failed.
 
-# 4. Direct Ingest Collection and Rule Configuration
+# 5. Direct Ingest Collection and Rule Configuration
 Configuring collections for direct ingest to CUAT/CPRD differs reasonably from doing this for collections moving from ECS to Cumulus. The primary difference is that there's not necessarily going to be an existing collection/collection configuration/rule for your collection. Thus, you'll be responsible for adding collections that don't exist. If the collection you need to ingest does exist, its collection and rule configurations will need to be edited see [4.1 Cumulus Collection and Rule Configuration Template](#41-cumulus-collection-and-rule-configuration-template) or just scroll down a wee bit.
 
 a. ~~The CMR Mediator is your friend:~~ I believe this is now irrelevant as it's to be taken on by the Tech Writers!!  
@@ -64,7 +70,7 @@ a. ~~The CMR Mediator is your friend:~~ I believe this is now irrelevant as it's
 b. The Cumulus Dashboard is merely you frenemy...at best:
   * At the moment, it's necessary to use the dashboard to configure collections and their rules, however I spend as little time using it as possible since it's log-out happy. Thus, I configure collections and rules by setting them up first in a text file, then copy-pasting the content to the new collection/rule in the Dashboard as I create them. Here's a template (which, for now still assumes everything will be _DUCk something...so when we take this live, I'll take _DUCk references out!!
 
-## 4.1 Cumulus Collection and Rule Configuration Template
+## 5.1 Cumulus Collection and Rule Configuration Template
 ```
 Collection template for config and rule configs where:
 XXXX = collection short name (a.k.a. authID)
