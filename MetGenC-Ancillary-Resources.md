@@ -7,7 +7,7 @@ This document contains a variety of references such as links important webpages 
   - [3.1 MetGenC log details](#31-metgenc-log-details)
 - [4. Recommended directory paths in .ini files](#4-recommended-directory-paths-in-ini-files)
   - [4.1 Remote path content in .ini example](#41-remote-path-content-in-ini-example)
-  - [4.2 Recommended .ini file location](#42-recommended-.ini-file-location)
+  - [4.2 Recommended .ini file location](#42-recommended-ini-file-location)
 - [5. Kion](#4-kion)
 - [6. Direct Ingest Collection and Rule Configuration](#5-direct-ingest-collection-and-rule-configuration) 
   - [6.1 Cumulus Collection and Rule Configuration Template](#51-cumulus-collection-and-rule-configuration-template)
