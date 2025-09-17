@@ -11,7 +11,7 @@ This document contains a variety of references such as links important webpages 
 - [5. Kion](#5-kion)
 - [6. Direct Ingest Collection and Rule Configuration](#6-direct-ingest-collection-and-rule-configuration) 
   - [6.1 Throttle queue rates described](#61-throttle-queue-rates-described)
-  - [6.2 Cumulus Collection and Rule Configuration Template](#61-cumulus-collection-and-rule-configuration-template)
+  - [6.2 Cumulus Collection and Rule Configuration Template](#62-cumulus-collection-and-rule-configuration-template)
 
 
 # 1. Links to webpages and documentation
