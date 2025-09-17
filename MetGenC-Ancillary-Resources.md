@@ -10,7 +10,9 @@ This document contains a variety of references such as links important webpages 
   - [4.2 Recommended .ini file location](#42-recommended-ini-file-location)
 - [5. Kion](#5-kion)
 - [6. Direct Ingest Collection and Rule Configuration](#6-direct-ingest-collection-and-rule-configuration) 
-  - [6.1 Cumulus Collection and Rule Configuration Template](#61-cumulus-collection-and-rule-configuration-template)
+  - [6.1 Throttle queue rates described](#61-throttle-queue-rates-described)
+  - [6.2 Cumulus Collection and Rule Configuration Template](#61-cumulus-collection-and-rule-configuration-template)
+
 
 # 1. Links to webpages and documentation
 GitHub (main): https://github.com/nsidc/granule-metgen 
@@ -113,7 +115,13 @@ a. ~~The CMR Mediator is your friend:~~ I believe this is now irrelevant as it's
 b. The Cumulus Dashboard is merely you frenemy...at best:
   * At the moment, it's necessary to use the dashboard to configure collections and their rules, however I spend as little time using it as possible since it's log-out happy. Thus, I configure collections and rules by setting them up first in a text file, then copy-pasting the content to the new collection/rule in the Dashboard as I create them. Here's a template (which, for now still assumes everything will be _DUCk something...so when we take this live, I'll take _DUCk references out!!
 
-## 6.1 Cumulus Collection and Rule Configuration Template
+## 6.1 Throttle queue rates described
+* 750 granules/sec - default - used for small granules with few files per granule.
+* 500 granules/sec - used for med-large sized granules or granules with more than ~10 files/granule (ATL).
+* 200 granules/sec - good for larger data (>1GB/granule; ATL03 or similar) or granules with more than 10 files/granule.
+* 5 granules/sec - used for very large granules or granules with a lot of files (>75 files/granule; ATL12 or similar).
+
+## 6.2 Cumulus Collection and Rule Configuration Template
 ```
 Collection template for config and rule configs where:
 XXXX = collection short name (a.k.a. authID)
