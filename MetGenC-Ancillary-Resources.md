@@ -122,6 +122,11 @@ b. The Cumulus Dashboard is merely you frenemy...at best:
 * 5 granules/sec - used for very large granules or granules with a lot of files (>75 files/granule; ATL12 or similar).
 
 ## 6.2 Cumulus Collection and Rule Configuration Template
+This will apply to all collections containing RangeDateTime-type granules. For collections comprising SingleDateTime-type granules (e.g. photos, such as OLVIS1A or IODMS1B), the url_path needs to be updated to
+```
+"<mission name>/<authID>/<verion id>/{dateFormat(cmrMetadata.TemporalExtent.SingleDateTime, YYYY/MM/DD)}/",
+```
+ 
 ```
 Collection template for config and rule configs where:
 XXXX = collection short name (a.k.a. authID)
@@ -140,7 +145,7 @@ _______________________
   "name": "XXXX",
   "version": "1",
   "process": "ummg-metadata",
-  "url_path": "XXXX/XXXX/X/{dateFormat(cmrMetadata.TemporalExtent.RangeDateTime.BeginningDateTime, YYYY/MM/DD)}/", | OR  "url_path": "XXXX/XXXX/X/{dateFormat(cmrMetadata.TemporalExtent.SingleDateTime, YYYY/MM/DD)}/",
+  "url_path": "<mission name>/<authID>/<verion id>/{dateFormat(cmrMetadata.TemporalExtent.RangeDateTime.BeginningDateTime, YYYY/MM/DD)}/",
   "duplicateHandling": "replace",
   "granuleId": "^XXXX_.*\\_DUCk.EEE$",
   "granuleIdExtraction": "^(XXXX_.*\\_DUCk.EEE)$",
