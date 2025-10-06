@@ -105,21 +105,18 @@ Kion is your gateway to the AWS Console. To access the AWS dashboards, login to 
     * In the page that opens, click on the down triangle next to Cause to see if anything informative is noted, and also look at the execution in Graph View to see what step failed.
 
 # 6. Direct Ingest Collection and Rule Configuration
-Configuring collections for direct ingest to CUAT/CPRD differs reasonably from doing this for collections moving from ECS to Cumulus. The primary difference is that there's not necessarily going to be an existing collection/collection configuration/rule for your collection. Thus, you'll be responsible for adding collections that don't exist. If the collection you need to ingest does exist, its collection and rule configurations will need to be edited see [4.1 Cumulus Collection and Rule Configuration Template](#41-cumulus-collection-and-rule-configuration-template) or just scroll down a wee bit.
+Configuring collections for direct ingest  differs from how it was  moving from ECS to Cumulus through the bent pipe. You'll be responsible for creating collections that don't exist to CUAT/CPRD, and if a collection configuration does exist, it and its rule will need to be edited to work with UMMG granule-level metadata files. See [6.2 Cumulus Collection and Rule Configuration Template](#62-cumulus-collection-and-rule-configuration-template) below.
 
-a. ~~The CMR Mediator is your friend:~~ I believe this is now irrelevant as it's to be taken on by the Tech Writers!!  
-  * ~~CMR Concept, and Title (although this and the Dataset name should match what's on the Pub team Trello card) can be found here.~~
-  * ~~This is the utility in which you, the operator, will validate and publish a new collection or an existing collection when changes have been made by a tech writer.~~
-  * ~~Once a new data set has been published / and existing data set republished, its CMR State changes from `Create` to `OK`.~~
+At the moment, I use the CUAT* Cumulus Dashboard to configure collections and rules, however I spend as little time using it as possible since it's a pain. I therefore write up or edit the contents of collection configs and rules in a text file (sticking with using JSON formatting), and then copy-paste from the text file into new collection/rules I've created in Dashboard.
 
-b. The Cumulus Dashboard:
-  * At the moment, I use the CUAT* dashboard to configure collections and their rules, however I spend as little time using it as possible since it's a pain. I therefore configure collections and rules in a text file (using JSON formatting), then copy-paste from those into new collection/rules I've created in Dashboard. For templates, see [6.2 Cumulus Collection and Rule Configuration Template](#62-cumulus-collection-and-rule-configuration-template) below.
-
-\*For the CPRD Dashboard:
+\*For the CPRD Dashboard though:
 * Manually creating a new collection using the `+ Add Collection` works fine, however...
-* Creating a new rule for an existing or new collection is a no-go. While it _can_ be done, it shouldn't be done because it'll throw ingest into a tizzy, thus use of the api is required in order to create a rule.
-  * e.g., `curl -X POST -s -H "Authorization: Bearer $LAUNCHPAD_PASSWORD" "https://api.nsidc.earthdatacloud.nasa.gov/rules/" --header 'Content-Type: application/json' --data @afitzger/SNEX23_CSU_GPR_1`
+* Creating a new rule for an existing or new collection is a no-go. While it _can_ be done, it shouldn't be done because any editing of a rule throws ingest into a tizzy, thus use of the api is required to create rules (and if a rule needs to be updated, that translates into needing to disable/delete the existing rule and creating it anew!).
 
+E.g. 
+```
+curl -X POST -s -H "Authorization: Bearer $LAUNCHPAD_PASSWORD" "https://api.nsidc.earthdatacloud.nasa.gov/rules/" --header 'Content-Type: application/json' --data @afitzger/SNEX23_CSU_GPR_1
+```
 where:
 - a `LAUNCHPAD_PASSWORD` token has been created
 - `--data` points to a json-formatted file containing the rule details.
