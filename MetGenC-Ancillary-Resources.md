@@ -112,8 +112,16 @@ a. ~~The CMR Mediator is your friend:~~ I believe this is now irrelevant as it's
   * ~~This is the utility in which you, the operator, will validate and publish a new collection or an existing collection when changes have been made by a tech writer.~~
   * ~~Once a new data set has been published / and existing data set republished, its CMR State changes from `Create` to `OK`.~~
 
-b. The Cumulus Dashboard is merely you frenemy...at best:
-  * At the moment, it's necessary to use the dashboard to configure collections and their rules, however I spend as little time using it as possible since it's log-out happy. Thus, I configure collections and rules by setting them up first in a text file, then copy-pasting the content to the new collection/rule in the Dashboard as I create them. Here's a template (which, for now still assumes everything will be _DUCk something...so when we take this live, I'll take _DUCk references out!!
+b. The Cumulus Dashboard:
+  * At the moment, I use the CUAT* dashboard to configure collections and their rules, however I spend as little time using it as possible since it's a pain. I therefore configure collections and rules in a text file (using JSON formatting), then copy-paste from those into new collection/rules I've created in Dashboard. For templates, see [6.2 Cumulus Collection and Rule Configuration Template](#62-cumulus-collection-and-rule-configuration-template) below.
+
+\*For the CPRD Dashboard:
+* Manually creating a new collection using the `+ Add Collection` works fine, however...
+* Creating a new rule for an existing or new collection is a no-go. While it _can_ be done, it shouldn't be done because it'll throw ingest into a tizzy, thus use of the api is required in order to create a rule.
+  * e.g., `curl -X POST -s -H "Authorization: Bearer $LAUNCHPAD_PASSWORD" "https://api.nsidc.earthdatacloud.nasa.gov/rules/" --header 'Content-Type: application/json' --data @afitzger/SNEX23_CSU_GPR_1`
+where:
+LAUNCHPAD_PASSWORD has been created
+--data points to a json-formatted file containing the rule details.
 
 ## 6.1 Throttle queue rates described
 * 750 granules/sec - default - used for small granules with few files per granule.
@@ -147,31 +155,31 @@ _______________________
   "process": "ummg-metadata",
   "url_path": "<mission name>/XXXX/<verion id>/{dateFormat(cmrMetadata.TemporalExtent.RangeDateTime.BeginningDateTime, YYYY/MM/DD)}/",
   "duplicateHandling": "replace",
-  "granuleId": "^XXXX_.*\\_DUCk.EEE$",
-  "granuleIdExtraction": "^(XXXX_.*\\_DUCk.EEE)$",
+  "granuleId": "^XXXX_.*\\.EEE$",
+  "granuleIdExtraction": "^(XXXX_.*\\.EEE)$",
   "reportToEms": true,
-  "sampleFileName": "XXXX_EASE2_G1km_SMAP_SM_DS_20240615_DUCk.EEE",
+  "sampleFileName": "XXXX_EASE2_G1km_SMAP_SM_DS_20240615.EEE",
   "files": [
     {
       "type": "SCIENCE",
-      "regex": "XXXX_.*\\_DUCk.EEE$",
+      "regex": "XXXX_.*\\.EEE$",
       "bucket": "protected",
       "reportToEms": true,
-      "sampleFileName": "XXXX_DUCk.EEE"
+      "sampleFileName": "XXXX.EEE"
     },
     {
       "type": "BROWSE",
       "regex": "\\.BBBB.EEE$",
       "bucket": "public",
       "reportToEms": true,
-      "sampleFileName": "XXXX_DUCk.BBBB.EEE"
+      "sampleFileName": "XXXX.BBBB.EEE"
     },
     {
       "type": "METADATA",
       "regex": "\\.EEE\\.json$",
       "bucket": "public",
       "reportToEms": true,
-      "sampleFileName": "XXXX_DUCk.EEE.json"
+      "sampleFileName": "XXXX.EEE.json"
     },
     {
       "type": "METADATA",
@@ -211,16 +219,16 @@ RRR = ThrottledQueueRate setting: 5, 200, 500, 750
 ______________________________________________________________________________________________________
 
 {
-	"name": "XXXX_DUCk_V",
+	"name": "XXXX_V",
 	"workflow": "CNM",
 	"provider": "Direct_to_Cumulus_S3",
 	"collection": {
-		"name": "XXXX_DUCk",
+		"name": "XXXX",
 		"version": "V"
 	},
 	"meta": {
 		"responseName": "nsidc-cumulus-nnn-external_response",
-		"executionNamePrefix": "XXXX_DUCk_V"
+		"executionNamePrefix": "XXXX_V"
 	},
 	"queueUrl": "<your desired nsidc-cumulus-nnn-ThrottledQueueRateRRR rate url>",
 	"rule": {
@@ -231,7 +239,7 @@ ________________________________________________________________________________
 	},
 	"state": "ENABLED",
 	"updatedAt": 1754437452137,
-	"executionNamePrefix": "XXXX_DUCk_1"
+	"executionNamePrefix": "XXXX_1"
 }
 ```
 
