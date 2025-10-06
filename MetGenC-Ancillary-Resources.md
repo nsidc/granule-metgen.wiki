@@ -119,9 +119,10 @@ b. The Cumulus Dashboard:
 * Manually creating a new collection using the `+ Add Collection` works fine, however...
 * Creating a new rule for an existing or new collection is a no-go. While it _can_ be done, it shouldn't be done because it'll throw ingest into a tizzy, thus use of the api is required in order to create a rule.
   * e.g., `curl -X POST -s -H "Authorization: Bearer $LAUNCHPAD_PASSWORD" "https://api.nsidc.earthdatacloud.nasa.gov/rules/" --header 'Content-Type: application/json' --data @afitzger/SNEX23_CSU_GPR_1`
+
 where:
-LAUNCHPAD_PASSWORD has been created
---data points to a json-formatted file containing the rule details.
+- a `LAUNCHPAD_PASSWORD` token has been created
+- `--data` points to a json-formatted file containing the rule details.
 
 ## 6.1 Throttle queue rates described
 * 750 granules/sec - default - used for small granules with few files per granule.
