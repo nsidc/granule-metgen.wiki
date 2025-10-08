@@ -24,8 +24,8 @@ GitHub (config file): [granule-metgen/fixtures at main · nsidc/granule-metgen](
 Staging Data locations for MetGenC ingest: 
  * /disks/sidads_staging/SNOWEX_metgenc
  * /disks/sidads_staging/team1_metgen/
- * /disks/restricted_ftp/ops_data/incoming/HMA (looks like this used to, at least, be a metgen staging dir)
- * /disks/restricted_ftp/ops_data/incoming/SMAP (looks like this used to, at least, be a metgen staging dir)
+ * /disks/restricted_ftp/ops_data/incoming/HMA (looks like this used to be a metgen staging dir)
+ * /disks/restricted_ftp/ops_data/incoming/SMAP (looks like this used to be a metgen staging dir)
 
 Recordings of MetGenC training sessions (Ely & Suzanne, Alan, Jessica, and NISE_A2 D2C ingest training): https://staging-http.apps.int.nsidc.org/staging/crumlyd/metgenC_training
 
