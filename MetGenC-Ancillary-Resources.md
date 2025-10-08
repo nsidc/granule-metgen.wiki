@@ -41,7 +41,7 @@ Cloud Notification Mechanism (CNM) Messages Content and Structure Guidelines for
 
 Determining Granule Spatial Representation for Data Producer-Submitted (Metgenned) Data Sets: https://nsidc.atlassian.net/wiki/x/JIwKAw
 
-File Name Guidelines for NSIDC Data Sets: https://nsidc.atlassian.net/wiki/x/K7oKAw
+File Naming Guidelines: https://nsidc.atlassian.net/wiki/x/K7oKAw
 
 # 2. Raising MetGenC questions or issues
 If you encounter problems related to MetGenC's use and/or functionality, please file an issue in the [GitHub](https://github.com/nsidc/granule-metgen/issues) repository. If you have questions, you're welcome to run those by Fitz.
