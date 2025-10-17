@@ -213,6 +213,7 @@ _______________________
 Rule config where:
 XXXX = collection short name (a.k.a. authID)
 V = version number (for data producer-delivered data sets, this will be a single-digit "1", "2", etc.)
+NNN = environment (uat or prod)
 RRR = ThrottledQueueRate setting: 5, 200, 500, 750
 ______________________________________________________________________________________________________
 
@@ -225,15 +226,15 @@ ________________________________________________________________________________
 		"version": "V"
 	},
 	"meta": {
-		"responseName": "nsidc-cumulus-nnn-external_response",
+		"responseName": "nsidc-cumulus-NNN-external_response",
 		"executionNamePrefix": "XXXX_V"
 	},
-	"queueUrl": "<your desired nsidc-cumulus-nnn-ThrottledQueueRateRRR rate url>",
+	"queueUrl": "<your desired nsidc-cumulus-NNN-ThrottledQueueRateRRR rate url>",
 	"rule": {
 		"type": "kinesis",
 		"arn": "<arn ID>",
 		"logEventArn": "<logEventArn ID>",
-		"value": "<arn kinesis stream name>/nsidc-cumulus-nnn-external_notification"
+		"value": "<arn kinesis stream name>/nsidc-cumulus-NNN-external_notification"
 	},
 	"state": "ENABLED",
 	"updatedAt": 1754437452137,
