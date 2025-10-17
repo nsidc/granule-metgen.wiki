@@ -236,8 +236,6 @@ ________________________________________________________________________________
 	"queueUrl": "<specific to the nsidc-cumulus-NNN-ThrottledQueueRateRRR environment and rate>",
 	"rule": {
 		"type": "kinesis",
-		"arn": "<arn ID>",
-		"logEventArn": "<logEventArn ID>",
 		"value": "<arn kinesis stream name>/nsidc-cumulus-NNN-external_notification"
 	},
 	"state": "ENABLED",
