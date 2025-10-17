@@ -229,7 +229,7 @@ ________________________________________________________________________________
 		"responseName": "nsidc-cumulus-NNN-external_response",
 		"executionNamePrefix": "XXXX_V"
 	},
-	"queueUrl": "<your desired nsidc-cumulus-NNN-ThrottledQueueRateRRR rate url>",
+	"queueUrl": "<specific to the nsidc-cumulus-NNN-ThrottledQueueRateRRR environment and rate>",
 	"rule": {
 		"type": "kinesis",
 		"arn": "<arn ID>",
