@@ -239,7 +239,6 @@ ________________________________________________________________________________
 		"value": "<arn kinesis stream name>/nsidc-cumulus-NNN-external_notification"
 	},
 	"state": "ENABLED",
-	"updatedAt": 1754437452137,
 	"executionNamePrefix": "XXXX_1"
 }
 ```
