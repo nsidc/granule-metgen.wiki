@@ -204,6 +204,10 @@ _______________________
         "JSON"
       ]
     },
+    "bucketExcludes": [
+      "private",
+      "other"
+    ],
     "collectionConceptID": "CCCCCCCCCCC-NSIDC_CUAT or _CPRD",
     "granuleRecoveryWorkflow": "OrcaRecoveryAdapterWorkflow"
   }
