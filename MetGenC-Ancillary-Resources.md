@@ -91,7 +91,32 @@ log_dir = /share/logs/metgenc #logs written off-vm where they're also compressed
 Keeping .ini files in /share/apps/metgenc/init will keep them safe from being wiped out during Blue/Green swaps and here they'll also be backed up.
 For example: `metgenc process -d -c /share/apps/metgenc/init/SNEX23_CSU_GPR.ini -e <prod or uat> -n 1`
 
-# 5. Kion
+# 5. Regex examples
+These may not be the most well-written regex, but they work (for anyone who knows how to streamline these, comments/suggestions are welcome)! Noting them here in case they're helpful for others when a lot is going on in file names.
+
+`(authID_)(?P<granuleid>[A-Z0-9]+_[A-Z0-9]+_[A-Z0-9]+_\d{8}-\d{8})(_v01\.0)` will capture multi-file granules with the following sort of file names:
+```
+authID_BC15_TL_WB_20221014-20240117_v01.0.ext
+authID_BC7_TL_EB_20221014-20230901_v01.0.ext
+authID_CP_BA_2_20221027-20241106_v01.0.ext
+authID_CP_DB_15_20221023-20231226_v01.0.ext
+authID_CP_EA_4_20221026-20240909_v01.0.ext
+authID_CP_MB_14_20221019-20240713_v01.0.ext
+authID_CP_SA_5_20221023-20241106_v01.0.ext
+```
+
+`(authID_)(?P<granuleid>[A-Z0-9]+_[A-Z0-9]+_[A-Z0-9]+_[A-Z0-9]+_\d{8}-\d{8})(_v01\.0)` will capture multi-file granules with the following sort of file names:
+```
+authID_SD_BC7_TL_WB_20221014-20240117_v01.0.ext
+authID_DTM_BC7_TL_EB_20221014-20240117_v01.0.ext
+authID_SD_CP_DB_15_20221027-20241106_v01.0.ext
+authID_DTM_CP_DB_15_20221027-20241106_v01.0.ext
+authID_SD_CP_EA_4_20221019-20240713_v01.0.ext
+authID_DTM_CP_EA_4_20221019-20240713_v01.0.ext
+```
+
+
+# 6. Kion
 Kion is your gateway to the AWS Console. To access the AWS dashboards, login to Kion. Navigate to `nsidc-app-cumulus-<uat or prod>-7314 -> Cloud Access Roles` in the dropdown and choose NGAPShApplicationDeveloper, then , Web Access. This should take you to the AWS Dashboard. First thing: make sure to set it to us Oregon us-west-2, a.k.a. United States (Oregon). From here, you can launch the following:
 
 * S3 - useful to check that in ->Buckets->nsidc-cumulus-<uat or prod>-ingest-staging->external, the collection you've ingested with metgenc is present, and contains the files the cnm indicates should be here. Organized by UUID; the UUID is printed to screen when you run metgenc process and is written to the metgenc log for that processing run, so you can copy a chunk of it and search here to find a specific set of files.
@@ -105,7 +130,7 @@ Kion is your gateway to the AWS Console. To access the AWS dashboards, login to 
     * Look at the Executions list—if the granules you’ve tested ingesting are listed, click on one.
     * In the page that opens, click on the down triangle next to Cause to see if anything informative is noted, and also look at the execution in Graph View to see what step failed.
 
-# 6. Direct Ingest Collection and Rule Configuration
+# 7. Direct Ingest Collection and Rule Configuration
 Configuring collections for direct ingest  differs from how it was  moving from ECS to Cumulus through the bent pipe. You'll be responsible for creating collections that don't exist to CUAT/CPRD, and if a collection configuration does exist, it and its rule will need to be edited to work with UMMG granule-level metadata files. See [6.2 Cumulus Collection and Rule Configuration Template](#62-cumulus-collection-and-rule-configuration-template) below.
 
 At the moment, I use the CUAT* Cumulus Dashboard to configure collections and rules, however I spend as little time using it as possible since it's a pain. I therefore write up or edit the contents of collection configs and rules in a text file (sticking with using JSON formatting), and then copy-paste from the text file into new collection/rules I've created in Dashboard.
@@ -122,13 +147,13 @@ where:
 - a `LAUNCHPAD_PASSWORD` token has been created
 - `--data` points to a json-formatted file containing the rule details.
 
-## 6.1 Throttle queue rates described
+## 7.1 Throttle queue rates described
 * 750 granules/sec - default - used for small granules with few files per granule.
 * 500 granules/sec - used for med-large sized granules or granules with more than ~10 files/granule (ATL).
 * 200 granules/sec - good for larger data (>1GB/granule; ATL03 or similar) or granules with more than 10 files/granule.
 * 5 granules/sec - used for very large granules or granules with a lot of files (>75 files/granule; ATL12 or similar).
 
-## 6.2 Cumulus Collection and Rule Configuration Template
+## 7.2 Cumulus Collection and Rule Configuration Template
 This template will apply to all collections containing RangeDateTime-type granules. For collections comprising **SingleDateTime**-type granules (e.g. photos, such as OLVIS1A or IODMS1B), the url_path needs to be updated to:
 ```
 "<mission name>/<authID>/<verion id>/{dateFormat(cmrMetadata.TemporalExtent.SingleDateTime, YYYY/MM/DD)}/",
