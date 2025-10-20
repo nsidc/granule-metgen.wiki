@@ -8,10 +8,11 @@ This document contains a variety of references such as links important webpages 
 - [4. Recommended directory paths in .ini files](#4-recommended-directory-paths-in-ini-files)
   - [4.1 Remote path content in .ini example](#41-remote-path-content-in-ini-example)
   - [4.2 Recommended .ini file location](#42-recommended-ini-file-location)
-- [5. Kion](#5-kion)
-- [6. Direct Ingest Collection and Rule Configuration](#6-direct-ingest-collection-and-rule-configuration) 
-  - [6.1 Throttle queue rates described](#61-throttle-queue-rates-described)
-  - [6.2 Cumulus Collection and Rule Configuration Template](#62-cumulus-collection-and-rule-configuration-template)
+- [5. Regex examples](#5-regex-examples)
+- [6. Kion](#6-kion)
+- [7. Direct Ingest Collection and Rule Configuration](#7-direct-ingest-collection-and-rule-configuration) 
+  - [7.1 Throttle queue rates described](#71-throttle-queue-rates-described)
+  - [7.2 Cumulus Collection and Rule Configuration Template](#72-cumulus-collection-and-rule-configuration-template)
 
 
 # 1. Links to webpages and documentation
