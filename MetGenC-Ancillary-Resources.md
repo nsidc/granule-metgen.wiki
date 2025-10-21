@@ -182,35 +182,35 @@ _______________________
   "granuleId": "^XXXX_.*\\.EEE$",
   "granuleIdExtraction": "^(XXXX_.*\\.EEE)$",
   "reportToEms": true,
-  "sampleFileName": "XXXX_EASE2_G1km_SMAP_SM_DS_20240615.EEE",
+  "sampleFileName": "XXXX_<file name>.EEE",
   "files": [
     {
       "type": "SCIENCE",
       "regex": "XXXX_.*\\.EEE$",
       "bucket": "protected",
       "reportToEms": true,
-      "sampleFileName": "XXXX.EEE"
+      "sampleFileName": "XXXX_<file name>.EEE"
     },
     {
       "type": "BROWSE",
-      "regex": "\\.BBBB.EEE$",
+      "regex": "\\_BBBB.EEE$",
       "bucket": "public",
       "reportToEms": true,
-      "sampleFileName": "XXXX.BBBB.EEE"
+      "sampleFileName": "XXXX_<file name>_BBBB.EEE"
     },
     {
       "type": "METADATA",
       "regex": "\\.EEE\\.json$",
       "bucket": "public",
       "reportToEms": true,
-      "sampleFileName": "XXXX.EEE.json"
+      "sampleFileName": "XXXX_<file name>.EEE.json"
     },
     {
       "type": "METADATA",
       "regex": "\\.cmr\\.json$",
       "bucket": "private",
       "reportToEms": true,
-      "sampleFileName": "XXXX_.EEE.cmr.json"
+      "sampleFileName": "XXXX_<file name>.EEE.cmr.json"
     }
   ],
   "updatedAt": 1754437849346,
