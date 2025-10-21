@@ -51,7 +51,9 @@ If you encounter problems related to MetGenC's use and/or functionality, please 
 # 3. Writable mounts for MetGenC
 There are two writeable directories mounted to the VM:
  - /share/apps/metgenc is the directory recommended for writing ummg and cnm output files and for storing ini files
- - /share/logs/metgenc is the directory where logs are written by default when metgenc's init command is used to create an .ini file. If an existing .ini file is copied, make sure the [Settings] section contains `log_dir = /share/logs/metgenc`. 
+ - /share/logs/metgenc is the directory where logs are written by default when metgenc's init command is used to create an .ini file.
+ - logs written here are compressed and archived, generally making it the best log-writing destination. Thus, if you've copied an
+   existing .ini file, make sure the [Settings] section contains `log_dir = /share/logs/metgenc`. 
 ## 3.1 MetGenC log details
 MetGenC writes an individual log each time metgenc process is run; by default the log is written to /share/logs/metgenc. Therein, the log will be named based upon the .ini file run with processing + the processing timestamp: `metgenc-{config-name}-{timestamp}.log`. 
  - The log write directory may be changed as long as it's pointed to an existing, writable directory as the operator chooses by editing log_dir = in the .ini file
@@ -85,7 +87,7 @@ spatial_polygon_enabled = false
 
 [Settings]
 checksum_type = SHA256
-log_dir = /share/logs/metgenc #logs written off-vm where they're also compressed/archived
+log_dir = /share/logs/metgenc 
 ```
 ## 4.2 Recommended .ini file location
 Keeping .ini files in /share/apps/metgenc/init will keep them safe from being wiped out during Blue/Green swaps and here they'll also be backed up.
