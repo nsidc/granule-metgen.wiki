@@ -142,12 +142,12 @@ At the moment, I use the CUAT* Cumulus Dashboard to configure collections and ru
 * Creating a new rule for an existing or new collection is a no-go. While it _can_ be done, it shouldn't be done because any editing of a rule throws ingest into a tizzy, thus use of the api is required to create rules (and if a rule needs to be updated, that translates into needing to disable/delete the existing rule and creating it anew!).
 
 E.g. 
-make token:
+make token on n8cis01 as cmshared:
 ```
 setenv LAUNCHPAD_PASSWORD `/home/cmshared/OPS_SCRIPTS/token_tools/get_launchpad_token.sh`
 ```
 
-then export the rule:
+then export the rule, also from n8cis01 as cmshared:
 ```
 curl -X POST -s -H "Authorization: Bearer $LAUNCHPAD_PASSWORD" "https://api.nsidc.earthdatacloud.nasa.gov/rules/" --header 'Content-Type: application/json' --data @afitzger/SNEX23_TLI_1
 ```
