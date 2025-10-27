@@ -142,12 +142,43 @@ At the moment, I use the CUAT* Cumulus Dashboard to configure collections and ru
 * Creating a new rule for an existing or new collection is a no-go. While it _can_ be done, it shouldn't be done because any editing of a rule throws ingest into a tizzy, thus use of the api is required to create rules (and if a rule needs to be updated, that translates into needing to disable/delete the existing rule and creating it anew!).
 
 E.g. 
+make token:
 ```
-curl -X POST -s -H "Authorization: Bearer $LAUNCHPAD_PASSWORD" "https://api.nsidc.earthdatacloud.nasa.gov/rules/" --header 'Content-Type: application/json' --data @afitzger/SNEX23_CSU_GPR_1
+setenv LAUNCHPAD_PASSWORD `/home/cmshared/OPS_SCRIPTS/token_tools/get_launchpad_token.sh`
+```
+
+then export the rule:
+```
+curl -X POST -s -H "Authorization: Bearer $LAUNCHPAD_PASSWORD" "https://api.nsidc.earthdatacloud.nasa.gov/rules/" --header 'Content-Type: application/json' --data @afitzger/SNEX23_TLI_1
 ```
 where:
 - a `LAUNCHPAD_PASSWORD` token has been created
-- `--data` points to a json-formatted file containing the rule details.
+- `--data` points to where the json-formatted file containing the rule details.
+
+The rule only needs to contain the following (but with actual queue url and arn values). 
+```
+{
+	"name": "SNEX23_TLI_1",
+	"workflow": "CNM",
+	"provider": "Direct_to_Cumulus_S3",
+	"collection": {
+		"name": "SNEX23_TLI",
+		"version": "1"
+	},
+	"meta": {
+		"responseName": "nsidc-cumulus-prod-external_response",
+		"executionNamePrefix": "SNEX23_TLI_1"
+	},
+	"queueUrl": "<specific to the nsidc-cumulus-<environment, uat or prod>-ThrottledQueueRateRRR environment and rate>",
+	"rule": {
+		"type": "kinesis",
+		"value": "<arn kinesis stream name>/nsidc-cumulus-<environment, uat or prod>-external_notification"
+	},
+	"state": "ENABLED",
+	"executionNamePrefix": "SNEX23_TLI_1"
+}
+```
+
 
 ## 7.1 Throttle queue rates described
 * 750 granules/sec - default - used for small granules with few files per granule.
