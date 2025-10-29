@@ -28,7 +28,7 @@ Staging Data locations for MetGenC ingest:
  * /disks/restricted_ftp/ops_data/incoming/HMA (looks like this used to be a metgen staging dir)
  * /disks/restricted_ftp/ops_data/incoming/SMAP (looks like this used to be a metgen staging dir)
 
-Recordings of MetGenC training sessions (Ely & Suzanne, Alan, Jessica, and NISE_A2 D2C ingest training): https://staging-http.apps.int.nsidc.org/staging/crumlyd/metgenC_training
+Recordings of MetGenC training sessions (Marin, Ely & Suzanne, Alan, Jessica, and NISE_A2 D2C ingest training): https://staging-http.apps.int.nsidc.org/staging/crumlyd/metgenC_training
 
 Kion (gateway to the assorted AWS dashboards): https://cloud.earthdata.nasa.gov/
 
@@ -52,15 +52,15 @@ If you encounter problems related to MetGenC's use and/or functionality, please 
 There are two writeable directories mounted to the VM:
  - /share/apps/metgenc is the directory recommended for writing ummg and cnm output files and for storing ini files
  - /share/logs/metgenc is the directory where logs are written by default when metgenc's init command is used to create an .ini file.
- - logs written here are compressed and archived, generally making it the best log-writing destination. Thus, if you've copied an
+   - logs written here are compressed and archived, making it the best log-writing destination. Thus, if you've copied an
    existing .ini file, make sure the [Settings] section contains `log_dir = /share/logs/metgenc`. 
 ## 3.1 MetGenC log details
 MetGenC writes an individual log each time metgenc process is run; by default the log is written to /share/logs/metgenc. Therein, the log will be named based upon the .ini file run with processing + the processing timestamp: `metgenc-{config-name}-{timestamp}.log`. 
- - The log write directory may be changed as long as it's pointed to an existing, writable directory as the operator chooses by editing log_dir = in the .ini file
+ - The path to where logs are written may be changed in the .ini file as long as it's still pointing to an existing, writable directory.
  - Logs in /share/logs/metgenc are set to archive daily. This can be checked by running `systemctl list-timers | grep logrotate` from the vm's \~metgenc directory, or at /share/logs/metgenc, to see when the last logrotate.service was run.
 
 # 4. Recommended directory paths in .ini files
-It's recommended that data are staged remotely to keep the MetGenC vm streamlined and so during Blue/Green swaps no important files are lost such as: .ini, and output cnm/ummg files or examples you've left for future ingest.
+It's actually _strongly_ recommended that collection .ini and output files are stored in /share/apps/metgenc, and that data, premet, spatial files are stored off the vm (see [3. Writable mounts for MetGenC](#3-writable-mounts-for-metgenc) above). Data, premet, spatial, and output paths should reflect these remote storage areas in the collection's .ini file. This keeps the MetGenC vm streamlined so Blue/Green swaps are inconsequential, i.e., no important files would be lost as a result of the swap. Do remember to keep these output directories tidy following successful ingest to CPRD, however!!
 ## 4.1 Remote path content in .ini example
 ```
 [Source]
@@ -75,7 +75,7 @@ version = 1
 provider = SnowEx
 
 [Destination]
-local_output_dir = /share/apps/metgenc/SNEX23_CSU_GPR/output #output files written off-vm to where they're safe from Blue/Green swaps and archived...however, keep these output directories tidy following successful ingest to CPRD!! When the collection's directory is made and output is made, remember to also make subdirectories ummg/ and cnm/ under output/
+local_output_dir = /share/apps/metgenc/SNEX23_CSU_GPR/output
 ummg_dir = ummg
 kinesis_stream_name = nsidc-cumulus-${environment}-external_notification
 staging_bucket_name = nsidc-cumulus-${environment}-ingest-staging
