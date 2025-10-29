@@ -187,6 +187,8 @@ The rule only needs to contain the following (but with actual queue url and arn 
 * 5 granules/sec - used for very large granules or granules with a lot of files (>75 files/granule; ATL12 or similar).
 
 ## 7.2 Cumulus Collection and Rule Configuration Template
+Note: for a handy script to work with collection and rule config, see the Creating a New Direct to Cumulus Collection confluence page at https://nsidc.atlassian.net/wiki/spaces/TECHS/pages/832995330/Creating+a+New+Direct+to+Cumulus+Collection#How-to-call-the-script
+
 This template will apply to all collections containing RangeDateTime-type granules. For collections comprising **SingleDateTime**-type granules (e.g. photos, such as OLVIS1A or IODMS1B), the url_path needs to be updated to:
 ```
 "<mission name>/<authID>/<verion id>/{dateFormat(cmrMetadata.TemporalExtent.SingleDateTime, YYYY/MM/DD)}/",
