@@ -306,5 +306,6 @@ ________________________________________________________________________________
 	"executionNamePrefix": "XXXX_1"
 }
 ```
-
+Notes about collection configuration:
+If you need to make changes to a configuration after trying to ingest granules to CUAT/CPRD but finding errors, granules must be re-ingested via MetGenC (not resubmitted via the dashboard) in order to stand a chance of ingesting successfully.
 
