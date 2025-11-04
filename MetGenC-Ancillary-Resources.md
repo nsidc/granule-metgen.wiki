@@ -60,7 +60,7 @@ MetGenC writes an individual log each time metgenc process is run; by default th
  - Logs in /share/logs/metgenc are set to archive daily. This can be checked by running `systemctl list-timers | grep logrotate` from the vm's \~metgenc directory, or at /share/logs/metgenc, to see when the last logrotate.service was run.
 
 # 4. Recommended directory paths in .ini files
-It's actually _strongly_ recommended that collection .ini and output files are stored in /share/apps/metgenc, and that data, premet, spatial files are stored off the vm (see [3. Writable mounts for MetGenC](#3-writable-mounts-for-metgenc) above). Data, premet, spatial, and output paths should reflect these remote storage areas in the collection's .ini file. This keeps the MetGenC vm streamlined so Blue/Green swaps are inconsequential, i.e., no important files would be lost as a result of the swap. 
+It's _strongly_ recommended that a collection's .ini and output files are stored in /share/apps/metgenc, and that data, premet, spatial files are stored off the vm (see [3. Writable mounts for MetGenC](#3-writable-mounts-for-metgenc) above). Data, premet, spatial, and output paths should reflect these remote storage areas in the collection's .ini file. This keeps the MetGenC vm streamlined so Blue/Green swaps are inconsequential, i.e., no important files would be lost as a result of the swap. 
  - Operator is responsible for creating a collection directory under its mission dir.
    - Within the collection dir, `init` and `output` subdirectories need to be created, and within `output`, `ummg` and `cnm` subdirectories need to be created.
  - Remember to keep these output directories tidy following successful ingest to CPRD, however!!
