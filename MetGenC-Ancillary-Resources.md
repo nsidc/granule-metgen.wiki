@@ -22,27 +22,35 @@ GitHub (issue-filing): https://github.com/nsidc/granule-metgen/issues
 
 GitHub (config file): [granule-metgen/fixtures at main · nsidc/granule-metgen](https://github.com/nsidc/granule-metgen/tree/main/fixtures) 
 
-Staging Data locations for MetGenC ingest: 
+## Staging Data locations for MetGenC ingest: 
  * /disks/sidads_staging/SNOWEX_metgenc
  * /disks/sidads_staging/team1_metgen/
  * /disks/restricted_ftp/ops_data/incoming/HMA (looks like this used to be a metgen staging dir)
  * /disks/restricted_ftp/ops_data/incoming/SMAP (looks like this used to be a metgen staging dir)
 
-Recordings of MetGenC training sessions (Marin, Ely & Suzanne, Alan, Jessica, and NISE_A2 D2C ingest training): https://staging-http.apps.int.nsidc.org/staging/crumlyd/metgenC_training
+## Recordings of MetGenC training sessions
+(Marin, Ely & Suzanne, Alan, Jessica, and NISE_A2 D2C ingest training): https://staging-http.apps.int.nsidc.org/staging/crumlyd/metgenC_training
 
-Kion (gateway to the assorted AWS dashboards): https://cloud.earthdata.nasa.gov/
+## Kion
+The gateway to the assorted AWS dashboards: https://cloud.earthdata.nasa.gov/
 
-CMR Mediator: http://cmr-mediator-ui.apps.int.nsidc.org/providers/NSIDC_CUAT or http://cmr-mediator-ui.apps.int.nsidc.org/providers/NSIDC_CPRD
+## CMR Mediator
+http://cmr-mediator-ui.apps.int.nsidc.org/providers/NSIDC_CUAT or http://cmr-mediator-ui.apps.int.nsidc.org/providers/NSIDC_CPRD
 
-GCMD Keyword Viewer - MimeTypes: https://gcmd.earthdata.nasa.gov/KeywordViewer/scheme/all/ec1a1350-be24-42e6-a5cc-ccb806793def?gtm_keyword=Mime%20Type&gtm_scheme=MimeType
+## GCMD Keyword Viewer
+MimeTypes: https://gcmd.earthdata.nasa.gov/KeywordViewer/scheme/all/ec1a1350-be24-42e6-a5cc-ccb806793def?gtm_keyword=Mime%20Type&gtm_scheme=MimeType
 
-UMM-G Granule-Level Metadata Content and Structure Guidelines for Cumulus Ingest v1.2 (Operational): https://nsidc.atlassian.net/wiki/x/awBLFw
+## UMM-G Granule-Level Metadata Content and Structure Guidelines for Cumulus Ingest v1.2 (Operational)
+https://nsidc.atlassian.net/wiki/x/awBLFw
 
-Cloud Notification Mechanism (CNM) Messages Content and Structure Guidelines for Cumulus Ingest v1.2 (Operational): https://nsidc.atlassian.net/wiki/x/RwBLFw
+## Cloud Notification Mechanism (CNM) Messages Content and Structure Guidelines for Cumulus Ingest v1.2 (Operational)
+https://nsidc.atlassian.net/wiki/x/RwBLFw
 
-Determining Granule Spatial Representation for Data Producer-Submitted (Metgenned) Data Sets: https://nsidc.atlassian.net/wiki/x/JIwKAw
+## Determining Granule Spatial Representation for Data Producer-Submitted (Metgenned) Data Sets
+https://nsidc.atlassian.net/wiki/x/JIwKAw
 
-File Naming Guidelines: https://nsidc.atlassian.net/wiki/x/K7oKAw
+## File Naming Guidelines
+https://nsidc.atlassian.net/wiki/x/K7oKAw
 
 # 2. Raising MetGenC questions or issues
 If you encounter problems related to MetGenC's use and/or functionality, please file an issue in the [GitHub](https://github.com/nsidc/granule-metgen/issues) repository. If you have questions, you're welcome to run those by Fitz.
