@@ -8,9 +8,9 @@ This document contains a variety of references such as links important webpages 
   - [1.4 Kion](#14-kion)
   - [1.5 CMR Mediator](#15-cmr-mediator)
   - [1.6 GCMD Keyword Viewer](#16-gcmd-keyword-viewer)
-  - [1.7 UMMG Granule-Level Metadata Content and Structure Guidelines for Cumulus Ingest](#17-ummg-granule-level-metadata-content-and-structure-guidelines-for-cumulus-ingest)
-  - [1.8 Cloud Notification Mechanism CNM Messages Content and Structure Guidelines for Cumulus Ingest](#18-cloud-notification-mechanism-cnm-messages-content-and-structure-guidelines-for-cumulus-ingest)
-  - [1.9 Determining Granule Spatial Representation for Data Producer-Submitted Metgenned Data Sets](#19-metgenc-github)
+  - [1.7 UMMG Granule Level Metadata Content and Structure Guidelines for Cumulus Ingest](#17-ummg-granule-level-metadata-content-and-structure-guidelines-for-cumulus-ingest)
+  - [1.8 Cloud Notification Mechanism (CNM) Messages Content and Structure Guidelines for Cumulus Ingest](#18-cloud-notification-mechanism-cnm-messages-content-and-structure-guidelines-for-cumulus-ingest)
+  - [1.9 Determining Granule Spatial Representation for Data Producer Submitted (Metgenned) Data Sets](#19-determining-granule-spatial-representation-for-data-producer-submitted-metgenned-data-sets)
   - [1.10 File Naming Guidelines](#110-file-naming-guidelines)
 - [2. Raising MetGenC questions or issues](#2-raising-metgenc-questions-or-issues)
 - [3. Writable mounts for MetGenC](#3-writable-mounts-for-metgenc)
@@ -51,13 +51,13 @@ http://cmr-mediator-ui.apps.int.nsidc.org/providers/NSIDC_CUAT or http://cmr-med
 ## 1.6 GCMD Keyword Viewer
 MimeTypes: https://gcmd.earthdata.nasa.gov/KeywordViewer/scheme/all/ec1a1350-be24-42e6-a5cc-ccb806793def?gtm_keyword=Mime%20Type&gtm_scheme=MimeType
 
-## 1.7 UMM-G Granule-Level Metadata Content and Structure Guidelines for Cumulus Ingest v1.2 (Operational)
+## 1.7 UMMG Granule-Level Metadata Content and Structure Guidelines for Cumulus Ingest
 https://nsidc.atlassian.net/wiki/x/awBLFw
 
-## 1.8 Cloud Notification Mechanism (CNM) Messages Content and Structure Guidelines for Cumulus Ingest v1.2 (Operational)
+## 1.8 Cloud Notification Mechanism (CNM) Messages Content and Structure Guidelines for Cumulus Ingest
 https://nsidc.atlassian.net/wiki/x/RwBLFw
 
-## 1.9 Determining Granule Spatial Representation for Data Producer-Submitted (Metgenned) Data Sets
+## 1.9 Determining Granule Spatial Representation for Data Producer Submitted (Metgenned) Data Sets
 https://nsidc.atlassian.net/wiki/x/JIwKAw
 
 ## 1.10 File Naming Guidelines
