@@ -2,6 +2,16 @@ This document contains a variety of references such as links important webpages 
 
 # Table of contents
 - [1. Links to webpages and documentation](#1-links-to-webpages-and-documentation)
+  - [1.1 MetGenC GitHub](#11-metgenc-github)
+  - [1.2 Staging Data locations for MetGenC ingest](#12-staging-data-locations-for-metgenc-ingest)
+  - [1.3 Recordings of MetGenC training sessions](#13-recordings-of-metgenc-training-sessions)
+  - [1.4 Kion](#14-kion)
+  - [1.5 CMR Mediator](#15-cmr-mediator)
+  - [1.6 GCMD Keyword Viewer](#16-gcmd-keyword-viewer)
+  - [1.7 UMMG Granule-Level Metadata Content and Structure Guidelines for Cumulus Ingest](#17-ummg-granule-level-metadata-content-and-structure-guidelines-for-cumulus-ingest)
+  - [1.8 Cloud Notification Mechanism CNM Messages Content and Structure Guidelines for Cumulus Ingest](#18-cloud-notification-mechanism-cnm-messages-content-and-structure-guidelines-for-cumulus-ingest)
+  - [1.9 Determining Granule Spatial Representation for Data Producer-Submitted Metgenned Data Sets](#19-metgenc-github)
+  - [1.10 File Naming Guidelines](#110-file-naming-guidelines)
 - [2. Raising MetGenC questions or issues](#2-raising-metgenc-questions-or-issues)
 - [3. Writable mounts for MetGenC](#3-writable-mounts-for-metgenc)
   - [3.1 MetGenC log details](#31-metgenc-log-details)
@@ -17,40 +27,40 @@ This document contains a variety of references such as links important webpages 
 
 
 # 1. Links to webpages and documentation
-GitHub (main): https://github.com/nsidc/granule-metgen 
 
-GitHub (issue-filing): https://github.com/nsidc/granule-metgen/issues 
+## 1.1 Metgenc GitHub 
+(main): https://github.com/nsidc/granule-metgen 
+(issue-filing): https://github.com/nsidc/granule-metgen/issues 
+(config file): [granule-metgen/fixtures at main · nsidc/granule-metgen](https://github.com/nsidc/granule-metgen/tree/main/fixtures) 
 
-GitHub (config file): [granule-metgen/fixtures at main · nsidc/granule-metgen](https://github.com/nsidc/granule-metgen/tree/main/fixtures) 
-
-## Staging Data locations for MetGenC ingest: 
+## 1.2 Staging Data locations for MetGenC ingest 
  * /disks/sidads_staging/SNOWEX_metgenc
  * /disks/sidads_staging/team1_metgen/
  * /disks/restricted_ftp/ops_data/incoming/HMA (looks like this used to be a metgen staging dir)
  * /disks/restricted_ftp/ops_data/incoming/SMAP (looks like this used to be a metgen staging dir)
 
-## Recordings of MetGenC training sessions
+## 1.3 Recordings of MetGenC training sessions
 (Marin, Ely & Suzanne, Alan, Jessica, and NISE_A2 D2C ingest training): https://staging-http.apps.int.nsidc.org/staging/crumlyd/metgenC_training
 
-## Kion
+## 1.4 Kion
 The gateway to the assorted AWS dashboards: https://cloud.earthdata.nasa.gov/
 
-## CMR Mediator
+## 1.5 CMR Mediator
 http://cmr-mediator-ui.apps.int.nsidc.org/providers/NSIDC_CUAT or http://cmr-mediator-ui.apps.int.nsidc.org/providers/NSIDC_CPRD
 
-## GCMD Keyword Viewer
+## 1.6 GCMD Keyword Viewer
 MimeTypes: https://gcmd.earthdata.nasa.gov/KeywordViewer/scheme/all/ec1a1350-be24-42e6-a5cc-ccb806793def?gtm_keyword=Mime%20Type&gtm_scheme=MimeType
 
-## UMM-G Granule-Level Metadata Content and Structure Guidelines for Cumulus Ingest v1.2 (Operational)
+## 1.7 UMM-G Granule-Level Metadata Content and Structure Guidelines for Cumulus Ingest v1.2 (Operational)
 https://nsidc.atlassian.net/wiki/x/awBLFw
 
-## Cloud Notification Mechanism (CNM) Messages Content and Structure Guidelines for Cumulus Ingest v1.2 (Operational)
+## 1.8 Cloud Notification Mechanism (CNM) Messages Content and Structure Guidelines for Cumulus Ingest v1.2 (Operational)
 https://nsidc.atlassian.net/wiki/x/RwBLFw
 
-## Determining Granule Spatial Representation for Data Producer-Submitted (Metgenned) Data Sets
+## 1.9 Determining Granule Spatial Representation for Data Producer-Submitted (Metgenned) Data Sets
 https://nsidc.atlassian.net/wiki/x/JIwKAw
 
-## File Naming Guidelines
+## 1.10 File Naming Guidelines
 https://nsidc.atlassian.net/wiki/x/K7oKAw
 
 # 2. Raising MetGenC questions or issues
