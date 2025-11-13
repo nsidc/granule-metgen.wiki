@@ -13,7 +13,7 @@ This document contains a variety of references such as links important webpages 
 - [7. Direct Ingest Collection and Rule Configuration](#7-direct-ingest-collection-and-rule-configuration) 
   - [7.1 Throttle queue rates described](#71-throttle-queue-rates-described)
   - [7.2 Cumulus Collection and Rule Configuration Template](#72-cumulus-collection-and-rule-configuration-template)
-  - [7.3 Notes and tips for collection configuration and collection/rule templates](#73-notes-and-tips-for-collection-configuration-and-collection/rule-templates)
+  - [7.3 Notes and tips for collection configuration and collectionrule templates](#73-notes-and-tips-for-collection-configuration-and-collection-or-rule-templates)
 
 
 # 1. Links to webpages and documentation
@@ -315,7 +315,7 @@ ________________________________________________________________________________
 	"executionNamePrefix": "XXXX_1"
 }
 ```
-## 7.3 Notes and tips for collection configuration and collection/rule templates:
+## 7.3 Notes and tips for collection configuration and collection or rule templates:
 1. If you need to make changes to a configuration after trying to ingest granules to CUAT/CPRD but finding errors, granules must be re-ingested via MetGenC (not resubmitted via the dashboard) in order to stand a chance of ingesting successfully.
 2. queueUrl can be copied from the Simple Queue Service page for a given throttle queue rate
 <img width="922" height="395" alt="SQS_throttle-q" src="https://github.com/user-attachments/assets/46c45b2c-e7e9-4e84-a6cb-d837ba345a55" />
