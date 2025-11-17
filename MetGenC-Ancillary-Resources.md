@@ -23,7 +23,7 @@ This document contains a variety of references such as links important webpages 
 - [7. Direct Ingest Collection and Rule Configuration](#7-direct-ingest-collection-and-rule-configuration) 
   - [7.1 Throttle queue rates described](#71-throttle-queue-rates-described)
   - [7.2 Cumulus Collection and Rule Configuration Template](#72-cumulus-collection-and-rule-configuration-template)
-  - [7.3 Notes and tips for collection configuration and collectionrule templates](#73-notes-and-tips-for-collection-configuration-and-collection-or-rule-templates)
+  - [7.3 Notes and tips for collection configuration and collection or rule templates](#73-notes-and-tips-for-collection-configuration-and-collection-or-rule-templates)
     - [7.3.1 Changes from ECS Bent-Pipe Collection Config to MetGenC](#731-changes-from-ecs-bent-pipe-collection-config-to-metgenc)
     - [7.3.2. Use MetGenC to Reingest Granules instead of resubmitting granules via the Dashboard](#732-use-metgenc-to-reingest-granules-instead-of-resubmitting-granules-via-the-dashboard)
     - [7.3.3. Copy queueUrl from SQS](#733-copy-queueurl-from-sqs)
