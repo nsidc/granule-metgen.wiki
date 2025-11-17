@@ -24,10 +24,11 @@ This document contains a variety of references such as links important webpages 
   - [7.1 Throttle queue rates described](#71-throttle-queue-rates-described)
   - [7.2 Cumulus Collection and Rule Configuration Template](#72-cumulus-collection-and-rule-configuration-template)
   - [7.3 Notes and tips for collection configuration and collectionrule templates](#73-notes-and-tips-for-collection-configuration-and-collection-or-rule-templates)
-    - [7.3.1. Use MetGenC to Reingest Granules instead of resubmitting granules via the Dashboard](#731-use-metgenc-to-reingest-granules-instead-of-resubmitting-granules-via-the-dashboard)
-    - [7.3.2. Copy queueUrl from SQS](#732-copy-queueurl-from-sqs)
-    - [7.3.3. Copy Rule Value from Kinesis](#733-copy-rule-value-from-kinesis)
-    - [7.3.4. Using file command](#734-using-file-command)
+    - [7.3.1 Changes from ECS Bent-Pipe Collection Config to MetGenC](#731-changes-from-ecs-bent-pipe-collection-config-to-metgenc)
+    - [7.3.2. Use MetGenC to Reingest Granules instead of resubmitting granules via the Dashboard](#732-use-metgenc-to-reingest-granules-instead-of-resubmitting-granules-via-the-dashboard)
+    - [7.3.3. Copy queueUrl from SQS](#733-copy-queueurl-from-sqs)
+    - [7.3.4. Copy Rule Value from Kinesis](#734-copy-rule-value-from-kinesis)
+    - [7.3.5. Using file command](#735-using-file-command)
 
 
 # 1. Links to webpages and documentation
@@ -331,18 +332,20 @@ ________________________________________________________________________________
 ```
 ## 7.3 Notes and tips for collection configuration and collection or rule templates:
 
-### 7.3.1. Use MetGenC to Reingest Granules instead of resubmitting granules via the Dashboard
+### 7.3.1 Changes from ECS Bent-Pipe Collection Config to MetGenC
+see https://nsidc.atlassian.net/wiki/spaces/TECHS/pages/1456242695/Changes+needed+to+MetgenC+ingest+existing+Bent+Pipe+collections
+### 7.3.2. Use MetGenC to Reingest Granules instead of resubmitting granules via the Dashboard
 If you need to make changes to a configuration after trying to ingest granules to CUAT/CPRD but finding errors, granules must be re-ingested via MetGenC (not resubmitted via the dashboard) in order to stand a chance of ingesting successfully.
 
-### 7.3.2. Copy queueUrl from SQS
+### 7.3.3. Copy queueUrl from SQS
 queueUrl can be copied from the Simple Queue Service page for a given throttle queue rate
 <img width="922" height="395" alt="SQS_throttle-q" src="https://github.com/user-attachments/assets/46c45b2c-e7e9-4e84-a6cb-d837ba345a55" />
 
-### 7.3.3. Copy Rule Value from Kinesis
+### 7.3.4. Copy Rule Value from Kinesis
 The rule/value can be copied from Kinesis within the nsidc-cumulus-uat-external_notification stream
 <img width="1118" height="370" alt="Kinesis_stream" src="https://github.com/user-attachments/assets/1c4df401-5c62-4997-9a38-f4bbfe835e3d" />
 
-### 7.3.4. Using file command
+### 7.3.5. Using file command
 `file <filename>` and `file --mime-type <filename>` are helpful when determining how to assign correct mime-type and file types to the "extensions" section of a collection configuration.
 
 <img width="1171" height="223" alt="type-mime type and extensions in collection config" src="https://github.com/user-attachments/assets/e903c8e9-086a-4191-b34d-b1b695608904" />
