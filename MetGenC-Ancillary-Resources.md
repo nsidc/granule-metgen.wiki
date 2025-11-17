@@ -99,7 +99,7 @@ spatial_dir = /disks/sidads_staging/SNOWEX_metgen/SNEX23_CSU_GPR_metgen/spatial
 [Collection]
 auth_id = SNEX23_CSU_GPR
 version = 1
-provider = SnowEx
+provider = Direct_to_Cumulus_S3
 
 [Destination]
 local_output_dir = /share/apps/metgenc/SNEX23_CSU_GPR/output
