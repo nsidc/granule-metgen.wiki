@@ -144,6 +144,37 @@ authID_SD_CP_EA_4_20221019-20240713_v01.0.ext
 authID_DTM_CP_EA_4_20221019-20240713_v01.0.ext
 ```
 
+`(SNEX21_BR_GPR_)(?P<granuleid>IDBRB(S|T|M)_\d{8}_)(?:(1-3_|maр_|\d{1}_map_|\d{1}_))(vO1)` uses the | (or) function to match varying names like:
+```
+SNEX21_BR_GPR_IDBRBS_20210120_1_v01.csv
+SNEX21_BR_GPR_IDBRBS_20210120_1_v01.png
+SNEX21_BR_GPR_IDBRBS_20210120_1_map_v01.png
+SNEX21_BR_GPR_IDBRBM_20210126_1_map_v01.png
+SNEX21_BR_GPR_IDBRBM_20210126_1_v01.png
+SNEX21_BR_GPR_IDBRBM_20210126_1_v01.csv
+SNEX21_BR_GPR_IDBRBT_031621_map_v01.png
+SNEX21_BR_GPR_IDBRBT_031621__v01.csv
+```
+
+<meta http-equiv="Content-Style-Type" content="text/css">
+<title></title>
+<meta name="Generator" content="Cocoa HTML Writer">
+<meta name="CocoaVersion" content="2575.7">
+<style type="text/css">
+p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+</style>
+</head>
+<body>
+
+SNEX21_BR_GPR_IDBRBS_20210303_2_V01.Csv~
+--
+
+
+
+</body>
+</html>
+
+
 
 # 6. Kion
 Kion is your gateway to the AWS Console. To access the AWS dashboards, login to Kion. Navigate to `nsidc-app-cumulus-<uat or prod>-7314 -> Cloud Access Roles` in the dropdown and choose NGAPShApplicationDeveloper, then , Web Access. This should take you to the AWS Dashboard. First thing: make sure to set it to us Oregon us-west-2, a.k.a. United States (Oregon). From here, you can launch the following:
