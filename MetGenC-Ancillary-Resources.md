@@ -144,7 +144,7 @@ authID_SD_CP_EA_4_20221019-20240713_v01.0.ext
 authID_DTM_CP_EA_4_20221019-20240713_v01.0.ext
 ```
 
-`(SNEX21_BR_GPR_)(?P<granuleid>IDBRB(S|T|M)_\d{8}_)(?:(_|map_|\d{1}_map_|\d{1}_))(v01)` uses the | (or) function to match varying names like:
+`(SNEX21_BR_GPR_)(?P<granuleid>IDBRB(S|T|M)_\d{8}_)(?:(_|map_|\d{1}_map_|\d{1}_))(v01)` uses the "|" (meaning "or") function to match varying names like:
 ```
 SNEX21_BR_GPR_IDBRBS_20210120_1_v01.csv
 SNEX21_BR_GPR_IDBRBS_20210120_1_v01.png
