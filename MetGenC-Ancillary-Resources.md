@@ -144,7 +144,7 @@ authID_SD_CP_EA_4_20221019-20240713_v01.0.ext
 authID_DTM_CP_EA_4_20221019-20240713_v01.0.ext
 ```
 
-`(SNEX21_BR_GPR_)(?P<granuleid>IDBRB(S|T|M)_\d{8}_)(?:(1-3_|maр_|\d{1}_map_|\d{1}_))(vO1)` uses the | (or) function to match varying names like:
+`(SNEX21_BR_GPR_)(?P<granuleid>IDBRB(S|T|M)_\d{8}_)(?:(_|map_|\d{1}_map_|\d{1}_))(v01)` uses the | (or) function to match varying names like:
 ```
 SNEX21_BR_GPR_IDBRBS_20210120_1_v01.csv
 SNEX21_BR_GPR_IDBRBS_20210120_1_v01.png
@@ -152,8 +152,8 @@ SNEX21_BR_GPR_IDBRBS_20210120_1_map_v01.png
 SNEX21_BR_GPR_IDBRBM_20210126_1_map_v01.png
 SNEX21_BR_GPR_IDBRBM_20210126_1_v01.png
 SNEX21_BR_GPR_IDBRBM_20210126_1_v01.csv
-SNEX21_BR_GPR_IDBRBT_031621_map_v01.png
-SNEX21_BR_GPR_IDBRBT_031621__v01.csv
+SNEX21_BR_GPR_IDBRBT_20210316_map_v01.png
+SNEX21_BR_GPR_IDBRBT_20210316__v01.csv
 ```
 
 <meta http-equiv="Content-Style-Type" content="text/css">
